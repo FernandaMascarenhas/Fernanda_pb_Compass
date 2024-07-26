@@ -1,0 +1,15 @@
+1. Qual destes comandos cria um diretório?
+   Resposta: 
+   `mkdir`
+
+2. Qual dos comandos abaixo remove arquivos?
+   Resposta: 
+   `rm`
+
+3. Qual dos comandos abaixo remove apenas diretórios do sistema?
+   Resposta: 
+   `rmdir`
+
+4. Qual dos comandos abaixo copia arquivos?
+   Resposta: 
+   `cp`

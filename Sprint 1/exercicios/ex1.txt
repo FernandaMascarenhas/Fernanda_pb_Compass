@@ -1,0 +1,15 @@
+1. Qual comando lista arquivos e diretórios?
+   Resposta: 
+   `ls`
+
+2. Qual comando limpa a tela do terminal?
+   Resposta: 
+   `clear`
+
+3. O que é um diretório?
+   Resposta: 
+   Podemos dizer que o diretório serve como uma pasta no Windows, podemos armazenar arquivos e ourtros diretórios.
+
+4. Qual comando pode ler uma parte de um arquivo?
+   Resposta: 
+   `cat`

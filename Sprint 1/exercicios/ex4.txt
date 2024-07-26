@@ -1,0 +1,12 @@
+1. Permissão em um arquivo somente de leitura
+   Resposta: 
+   `r--`
+
+2. A letra que representa a escrita é:
+   Resposta: 
+   w
+
+3. Permissão de escrita e leitura para todos, porém sem execução
+   Resposta: 
+   `666`
+

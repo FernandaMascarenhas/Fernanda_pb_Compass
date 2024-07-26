@@ -1,0 +1,11 @@
+1. Como abrir um arquivo com o nano?
+   Resposta: 
+   nano arquivo
+
+2. Como entrar no modo de edição de arquivo no vim?
+   Resposta: 
+   Aperta a tecla i
+
+3. Como sair da edição sem salvar o arquivo no vim?
+   Resposta: 
+   `:q!`
