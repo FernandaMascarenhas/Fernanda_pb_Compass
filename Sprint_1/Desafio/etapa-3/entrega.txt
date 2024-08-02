@@ -1,0 +1,61 @@
+=========================================================
+                   RELATÓRIO ETAPA 3
+=========================================================
+
+DESCRIÇÃO:
+Esta versão do script de processamento de vendas inclui melhorias 
+na forma como os dados são manipulados e relatados. O script é 
+responsável por organizar e arquivar dados de vendas, realizando 
+operações como cópia de arquivos, criação de backups com data no 
+nome, e geração de relatórios.
+
+MUDANÇAS PRINCIPAIS:
+
+1. **Ajuste de Caminhos e Variáveis**:
+   - **Introdução da Variável BASE_DIR**:
+     O caminho base do diretório foi definido na variável `BASE_DIR`, 
+     o que melhora a legibilidade e a manutenção do script.
+   - **Uso de Caminhos Absolutos**:
+     Caminhos absolutos foram ajustados para utilizar a variável `BASE_DIR`, 
+     garantindo a execução correta do script em diferentes ambientes.
+
+2. **Alteração na Manipulação de Datas**:
+   - **Remoção da Ordenação**:
+     A ordenação das datas foi removida. Agora, o script apenas 
+     obtém a primeira e última data diretamente do arquivo CSV.
+   - **Uso de `tail` e `head` para Extração de Datas**:
+     `tail` e `head` são utilizados para extrair a primeira e última 
+     data, simplificando a manipulação dos dados.
+
+3. **Outras Alterações**:
+   - **Definição da Variável `ARQUIVO_VENDAS`**:
+     O caminho do arquivo de vendas foi armazenado em uma variável 
+     `ARQUIVO_VENDAS`, facilitando sua reutilização e evitando 
+     repetição de código.
+
+ESTRUTURA DO SCRIPT:
+
+1. CRIAÇÃO DE DIRETÓRIOS:
+   - Criação do diretório `$BASE_DIR/vendas` e do subdiretório 
+     `backup` dentro dele.
+
+2. CÓPIA E BACKUP DE DADOS:
+   - Cópia do arquivo `dados_de_vendas.csv` para o diretório `vendas` 
+     e para o subdiretório `backup`, com a data atual incluída no 
+     nome do arquivo.
+
+3. GERAÇÃO DE RELATÓRIO:
+   - Registro da data e hora do sistema, a primeira e última datas 
+     de registro, o número de produtos únicos vendidos, e as primeiras 
+     10 linhas do arquivo de backup em um relatório.
+
+4. COMPACTAÇÃO E LIMPEZA:
+   - Compactação do arquivo de backup em um arquivo ZIP e remoção dos 
+     arquivos CSV originais após a compactação.
+
+PROBLEMAS RESOLVIDOS:
+A remoção da ordenação conforme orientado na reunião técnica. A utilização 
+de variáveis para os caminhos e a definição do caminho base melhora a 
+flexibilidade e a manutenção do código.
+
+=========================================================

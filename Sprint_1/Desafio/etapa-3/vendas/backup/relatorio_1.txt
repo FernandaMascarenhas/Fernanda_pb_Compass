@@ -1,0 +1,15 @@
+Data do sistema: 2024/08/02 15:27
+Data do primeiro registro: 25/09/2022
+Data do último registro: 29/10/2023
+Total de itens diferentes vendidos: 37
+Primeiras 10 linhas do arquivo:
+id,produto,quantidade,preco,data
+1,creme antissinais,15,129.2,25/09/2022
+2,serum facial,5,67.85,29/05/2023
+3,esfoliante facial,7,45.82,29/12/2023
+4,pó compacto,2,23.04,28/05/2023
+5,lenço demaquilante,12,70.71,13/04/2022
+6,delineador,16,72.17,24/08/2023
+7,base em pó,13,47.6,22/07/2024
+8,creme para as mãos,8,148.25,22/01/2022
+9,delineador,20,108.53,04/09/2022

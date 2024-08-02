@@ -1,4 +1,4 @@
-Data do sistema: 2024/07/30 09:30
+Data do sistema: 2024/08/02 10:13
 Data do primeiro registro: 01/01/2023
 Data do último registro: 27/03/2023
 Total de itens diferentes vendidos: 66

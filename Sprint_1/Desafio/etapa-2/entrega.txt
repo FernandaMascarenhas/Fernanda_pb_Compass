@@ -1,0 +1,51 @@
+=========================================================
+                   RELATÓRIO ETAPA 2
+=========================================================
+
+DESCRIÇÃO:
+Esta é a versão atualizada do script de processamento de vendas. 
+O objetivo do script é organizar e arquivar dados de vendas, 
+incluindo operações como cópia de arquivos, criação de backups 
+com data no nome, ordenação de datas, contagem de produtos únicos 
+vendidos e compactação dos dados para armazenamento.
+
+MUDANÇAS PRINCIPAIS:
+
+1. AJUSTE DE CAMINHOS:
+   - **Alteração de Caminhos Relativos para Absolutos**:
+     Todos os caminhos de arquivos e diretórios foram ajustados 
+     para caminhos absolutos, garantindo que o script funcione 
+     corretamente ao ser executado por cron.
+
+2. CLAREZA NA ESTRUTURA DE ARQUIVOS:
+   - O script especifica de forma clara a localização dos arquivos 
+     e diretórios utilizados, evitando ambiguidades e problemas 
+     de execução relacionados a caminhos relativos.
+
+ESTRUTURA DO SCRIPT:
+
+1. CRIAÇÃO DE DIRETÓRIOS:
+   - Criação do diretório `/home/fernanda-mascarenhas/Fernanda_pb_Compass/Sprint_1/Desafio/etapa-2/vendas` 
+     e do subdiretório `backup` dentro dele.
+
+2. CÓPIA E BACKUP DE DADOS:
+   - Cópia do arquivo `dados_de_vendas.csv` para o diretório `vendas` 
+     e, em seguida, para o subdiretório `backup`, com a data atual 
+     incluída no nome do arquivo.
+
+3. GERAÇÃO DE RELATÓRIO:
+   - Registro da data e hora do sistema, datas do primeiro e último 
+     registros, número de produtos únicos vendidos, e as primeiras 
+     10 linhas do arquivo de backup em um relatório.
+
+4. COMPACTAÇÃO E LIMPEZA:
+   - Compactação do arquivo de backup em um arquivo ZIP e remoção 
+     dos arquivos CSV originais após a compactação.
+
+PROBLEMAS RESOLVIDOS:
+A mudança para caminhos absolutos resolve os problemas de execução 
+em ambientes automatizados (cron), garantindo que o script 
+encontre os arquivos e diretórios necessários independentemente 
+do diretório de trabalho atual.
+
+=========================================================

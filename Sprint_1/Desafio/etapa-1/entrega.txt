@@ -1,0 +1,43 @@
+=========================================================
+                  RELATÓRIO - ETAPA 1
+=========================================================
+
+DESCRIÇÃO:
+Esta é minha versão inicial do script de processamento de vendas,
+em que fiz testes por linha de comando, essa versão que realiza 
+uma série de operações para organizar e arquivar 
+dados de vendas. As operações incluem a cópia de arquivos, 
+criação de backups com data no nome, ordenação de datas, 
+contagem de produtos únicos vendidos e compactação dos dados 
+para armazenamento.
+
+ESTRUTURA DO SCRIPT:
+
+1. CRIAÇÃO DE DIRETÓRIOS:
+   - O script cria um diretório `vendas` e um subdiretório 
+     `backup` dentro dele.
+
+2. CÓPIA E BACKUP DE DADOS:
+   - O arquivo `dados_de_vendas.csv` é copiado para o diretório 
+     `vendas` e, posteriormente, para o subdiretório `backup`, 
+     com a data atual incluída no nome do arquivo.
+
+3. GERAÇÃO DE RELATÓRIO:
+   - O script grava a data e hora do sistema, a primeira e 
+     última datas de registro, o número de produtos únicos 
+     vendidos, e as primeiras 10 linhas do arquivo de backup 
+     em um relatório.
+
+4. COMPACTAÇÃO E LIMPEZA:
+   - O arquivo de backup é compactado em um arquivo ZIP, e os 
+     arquivos CSV originais são removidos após a compactação.
+
+PROBLEMAS IDENTIFICADOS:
+Embora o script funcione conforme esperado, foram identificados 
+problemas de caminho que impedem a execução adequada em um 
+ambiente de cron para agendamento de tarefas. Isso se deve 
+à estrutura dos caminhos utilizados no script, que podem não 
+ser aceitos ou reconhecidos durante a execução automática 
+programada.
+
+=========================================================

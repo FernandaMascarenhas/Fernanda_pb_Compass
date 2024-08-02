@@ -22,7 +22,7 @@ ___
 
 ### Sobre Mim
 
-Olá, meu nome é Fernanda! Sou estudante de Ciência da Computação na Universidade Federal de Mato Grosso do Sul (UFMS). Tenho interesse e experiência na área de tecnologia, especialmente em desenvolvimento de software e ciência de dados.
+Olá, meu nome é Fernanda! Sou estudante de Ciência da Computação na Universidade Federal de Mato Grosso do Sul (UFMS) e estou no 8º semestre. Tenho interesse na área de tecnologia, especialmente em desenvolvimento de software e ciência de dados.
 
 ### Experiências Profissionais e Acadêmicas
 
