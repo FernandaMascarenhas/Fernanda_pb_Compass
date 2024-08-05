@@ -1,0 +1,81 @@
+id,produto,quantidade,preço,data
+1,O Senhor dos Anéis,2,99.9,26/11/2022
+2,Capitães da Areia,5,34.9,30/06/2022
+3,Harry Potter e a Pedra Filosofal,3,69.9,08/03/2024
+4,Dom Quixote,5,89.9,16/12/2022
+5,Memórias Póstumas de Brás Cubas,5,29.9,16/09/2021
+6,Dom Casmurro,4,39.9,27/07/2023
+7,Moby Dick,1,79.9,25/12/2022
+8,Dom Quixote,5,89.9,06/05/2023
+9,Capitães da Areia,5,34.9,15/02/2024
+10,Harry Potter e a Pedra Filosofal,1,69.9,31/08/2021
+11,O Alquimista,1,49.9,15/02/2023
+12,O Senhor dos Anéis,5,99.9,12/03/2022
+13,Dom Quixote,3,89.9,07/08/2021
+14,Moby Dick,3,79.9,08/09/2022
+15,Guerra e Paz,3,99.9,16/01/2024
+16,O Apanhador no Campo de Centeio,2,59.9,11/04/2024
+17,Cem Anos de Solidão,1,49.9,15/09/2021
+18,Capitães da Areia,2,34.9,02/04/2022
+19,Memórias Póstumas de Brás Cubas,2,29.9,25/08/2023
+20,Capitães da Areia,1,34.9,11/03/2024
+21,1984,4,49.9,27/02/2022
+22,1984,3,49.9,08/11/2021
+23,A Arte da Guerra,5,19.9,15/12/2023
+24,Memórias Póstumas de Brás Cubas,1,29.9,11/05/2024
+25,O Nome do Vento,4,59.9,17/10/2023
+26,Orgulho e Preconceito,1,39.9,31/10/2021
+27,O Pequeno Príncipe,2,29.9,24/07/2022
+28,O Alquimista,1,49.9,14/12/2023
+29,1984,3,49.9,19/11/2022
+30,Cem Anos de Solidão,5,49.9,09/03/2024
+31,Dom Quixote,4,89.9,28/12/2022
+32,Dom Quixote,2,89.9,26/02/2024
+33,Guerra e Paz,5,99.9,29/08/2022
+34,O Pequeno Príncipe,5,29.9,04/02/2024
+35,Cem Anos de Solidão,5,49.9,08/01/2022
+36,As Crônicas de Nárnia,1,89.9,19/12/2022
+37,Orgulho e Preconceito,3,39.9,16/09/2022
+38,A Arte da Guerra,2,19.9,27/12/2022
+39,Orgulho e Preconceito,3,39.9,12/01/2023
+40,Guerra e Paz,1,99.9,14/03/2023
+41,Capitães da Areia,1,34.9,22/11/2023
+42,A Revolução dos Bichos,5,39.9,13/05/2022
+43,O Pequeno Príncipe,3,29.9,04/09/2022
+44,A Arte da Guerra,3,19.9,21/01/2023
+45,A Revolução dos Bichos,2,39.9,04/10/2021
+46,Capitães da Areia,2,34.9,23/12/2022
+47,O Pequeno Príncipe,1,29.9,23/07/2024
+48,Orgulho e Preconceito,1,39.9,25/11/2022
+49,O Nome do Vento,3,59.9,22/10/2021
+50,O Apanhador no Campo de Centeio,3,59.9,26/04/2023
+51,Moby Dick,2,79.9,13/06/2023
+52,O Hobbit,1,59.9,28/04/2024
+53,1984,4,49.9,08/04/2024
+54,O Nome do Vento,5,59.9,27/07/2024
+55,Guerra e Paz,2,99.9,26/09/2021
+56,O Hobbit,5,59.9,17/05/2023
+57,O Nome do Vento,2,59.9,16/05/2022
+58,1984,5,49.9,03/12/2021
+59,1984,1,49.9,24/07/2024
+60,1984,2,49.9,04/10/2022
+61,Percy Jackson e o Ladrão de Raios,1,39.9,09/09/2022
+62,Cem Anos de Solidão,3,49.9,16/07/2024
+63,Capitães da Areia,1,34.9,01/03/2022
+64,O Alquimista,4,49.9,02/02/2022
+65,A Revolução dos Bichos,1,39.9,30/09/2023
+66,Orgulho e Preconceito,2,39.9,13/11/2021
+67,Memórias Póstumas de Brás Cubas,3,29.9,21/01/2024
+68,O Pequeno Príncipe,5,29.9,16/10/2023
+69,O Apanhador no Campo de Centeio,3,59.9,23/12/2021
+70,A Arte da Guerra,2,19.9,13/03/2024
+71,O Apanhador no Campo de Centeio,1,59.9,05/10/2021
+72,Guerra e Paz,1,99.9,08/08/2023
+73,O Alquimista,3,49.9,26/07/2024
+74,Guerra e Paz,4,99.9,28/03/2024
+75,O Senhor dos Anéis,5,99.9,08/10/2021
+76,Dom Casmurro,4,39.9,03/05/2023
+77,Dom Quixote,5,89.9,15/02/2023
+78,Orgulho e Preconceito,5,39.9,29/09/2021
+79,Dom Casmurro,2,39.9,06/02/2023
+80,Guerra e Paz,1,99.9,03/05/2023

@@ -15,7 +15,7 @@ MUDANÇAS PRINCIPAIS:
    - **Alteração de Caminhos Relativos para Absolutos**:
      Todos os caminhos de arquivos e diretórios foram ajustados 
      para caminhos absolutos, garantindo que o script funcione 
-     corretamente ao ser executado por cron.
+     corretamente ao ser executado por crontab.
 
 2. CLAREZA NA ESTRUTURA DE ARQUIVOS:
    - O script especifica de forma clara a localização dos arquivos 
@@ -44,7 +44,7 @@ ESTRUTURA DO SCRIPT:
 
 PROBLEMAS RESOLVIDOS:
 A mudança para caminhos absolutos resolve os problemas de execução 
-em ambientes automatizados (cron), garantindo que o script 
+em ambientes automatizados (crontab), garantindo que o script 
 encontre os arquivos e diretórios necessários independentemente 
 do diretório de trabalho atual.
 

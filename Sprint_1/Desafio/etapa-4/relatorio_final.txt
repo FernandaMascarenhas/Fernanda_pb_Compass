@@ -1,0 +1,45 @@
+Data do sistema: 2024/08/01 15:27
+Data do primeiro registro: 01/01/2023
+Data do último registro: 31/01/2023
+Total de itens diferentes vendidos: 66
+Primeiras 10 linhas do arquivo:
+id,produto,quantidade,preço,data
+1,camiseta,2,29.90,01/01/2023
+2,calça,5,80.00,02/01/2023
+3,sapato,3,100.00,03/01/2023
+4,meia,20,5.00,04/01/2023
+5,cinto,8,15.00,05/01/2023
+6,camisa,7,40.00,06/01/2023
+7,bermuda,6,50.00,07/01/2023
+8,tênis,4,120.00,08/01/2023
+9,bone,12,10.00,09/01/2023
+Data do sistema: 2024/08/02 15:27
+Data do primeiro registro: 25/09/2022
+Data do último registro: 29/10/2023
+Total de itens diferentes vendidos: 37
+Primeiras 10 linhas do arquivo:
+id,produto,quantidade,preco,data
+1,creme antissinais,15,129.2,25/09/2022
+2,serum facial,5,67.85,29/05/2023
+3,esfoliante facial,7,45.82,29/12/2023
+4,pó compacto,2,23.04,28/05/2023
+5,lenço demaquilante,12,70.71,13/04/2022
+6,delineador,16,72.17,24/08/2023
+7,base em pó,13,47.6,22/07/2024
+8,creme para as mãos,8,148.25,22/01/2022
+9,delineador,20,108.53,04/09/2022
+Data do sistema: 2024/08/03 15:27
+Data do primeiro registro: 26/11/2022
+Data do último registro: 03/05/2023
+Total de itens diferentes vendidos: 20
+Primeiras 10 linhas do arquivo:
+id,produto,quantidade,preço,data
+1,O Senhor dos Anéis,2,99.9,26/11/2022
+2,Capitães da Areia,5,34.9,30/06/2022
+3,Harry Potter e a Pedra Filosofal,3,69.9,08/03/2024
+4,Dom Quixote,5,89.9,16/12/2022
+5,Memórias Póstumas de Brás Cubas,5,29.9,16/09/2021
+6,Dom Casmurro,4,39.9,27/07/2023
+7,Moby Dick,1,79.9,25/12/2022
+8,Dom Quixote,5,89.9,06/05/2023
+9,Capitães da Areia,5,34.9,15/02/2024

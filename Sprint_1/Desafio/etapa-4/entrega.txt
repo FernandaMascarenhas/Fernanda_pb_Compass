@@ -1,0 +1,48 @@
+=========================================================
+                  RELATÓRIO DE ETAPA 4
+=========================================================
+
+DESCRIÇÃO:
+Esta é a Etapa 4 do projeto, que se concentra na consolidação dos 
+relatórios gerados nas etapas anteriores. O script é responsável 
+por combinar múltiplos arquivos de relatório em um único arquivo 
+final, facilitando a análise e revisão dos dados.
+
+MUDANÇAS PRINCIPAIS:
+
+1. **Ajuste de Caminho para Relatórios**:
+   - **Correção do Acesso a Arquivos `.txt`**:
+     Um desafio que encontrei foi ao acessar os arquivos de relatório 
+     devido ao uso de caminhos absolutos. Para resolver esse problema, 
+     os caminhos foram modificados para um caminho relativo `"./vendas/backup"`.
+
+2. **Consolidação dos Relatórios**:
+   - **Criação do Arquivo Consolidado**:
+     O script concatena os arquivos de relatório gerados anteriormente 
+     (`relatorio.txt`, `relatorio_1.txt`, `relatorio_2.txt`) em um único 
+     arquivo chamado `relatorio_final.txt`. Isso é feito utilizando o comando 
+     `cat` para unir o conteúdo dos arquivos em ordem.
+
+ESTRUTURA DO SCRIPT:
+
+1. DEFINIÇÃO DE CAMINHOS:
+   - O caminho do diretório que contém os arquivos de relatório é 
+     especificado na variável `DIR` como `"./vendas/backup"`.
+   - O nome do arquivo final onde os relatórios serão consolidados é 
+     armazenado na variável `RELATORIO_FINAL`.
+
+2. CONSOLIDAÇÃO DOS RELATÓRIOS:
+   - O comando `cat` é utilizado para concatenar os arquivos de relatório 
+     no arquivo final. Os arquivos `relatorio.txt`, `relatorio_1.txt`, e 
+     `relatorio_2.txt` são unidos no arquivo `relatorio_final.txt`.
+
+3. MENSAGEM DE CONFIRMAÇÃO:
+   - Após a consolidação dos arquivos, uma mensagem é exibida indicando 
+     a criação bem-sucedida do arquivo consolidado.
+
+PROBLEMAS RESOLVIDOS:
+A mudança para o caminho relativo `"./vendas/backup"` resolve o problema 
+de acesso aos arquivos `.txt` que foi causado pelo uso de caminhos absolutos, 
+garantindo que o script funcione corretamente em diferentes contextos de execução.
+
+=========================================================

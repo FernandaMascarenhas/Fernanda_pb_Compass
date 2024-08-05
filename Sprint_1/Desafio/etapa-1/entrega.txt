@@ -35,7 +35,7 @@ ESTRUTURA DO SCRIPT:
 PROBLEMAS IDENTIFICADOS:
 Embora o script funcione conforme esperado, foram identificados 
 problemas de caminho que impedem a execução adequada em um 
-ambiente de cron para agendamento de tarefas. Isso se deve 
+ambiente de crontab para agendamento de tarefas. Isso se deve 
 à estrutura dos caminhos utilizados no script, que podem não 
 ser aceitos ou reconhecidos durante a execução automática 
 programada.
