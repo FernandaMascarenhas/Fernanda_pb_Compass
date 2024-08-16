@@ -1,0 +1,87 @@
+=========================================================
+                  RELATÓRIO - ETAPA 4
+=========================================================
+
+INTRODUÇÃO:
+Na etapa IV do projeto, os dados da tabela original foram inseridos nas 
+tabelas do modelo dimensional criado na etapa III. O objetivo desta etapa 
+foi popular o modelo dimensional com os dados, garantindo que a 
+estrutura implementada estivesse corretamente preenchida e operacional 
+para futuras consultas e análises.
+
+DADOS INSERIDOS NAS TABELAS DIMENSIONAIS:
+Foram inseridos dados nas seguintes tabelas dimensionais:
+
+1. **dim_cliente**:
+   - A tabela `dim_cliente` recebeu dados de clientes, incluindo os campos 
+     `idCliente`, `nomeCliente`, `cidadeCliente`, `estadoCliente` e 
+     `paisCliente`.
+   - Exemplo de inserção:
+     ```
+     (2, 'Cliente dois', 'São Paulo', 'São Paulo', 'Brasil'),
+     (3, 'Cliente tres', 'Rio de Janeiro', 'Rio de Janeiro', 'Brasil'),
+     ...
+     ```
+
+2. **dim_vendedor**:
+   - A tabela `dim_vendedor` foi populada com informações sobre os vendedores, 
+     como `idVendedor`, `nomeVendedor`, `sexoVendedor` e `estadoVendedor`.
+   - Exemplo de inserção:
+     ```
+     (5, 'Vendedor cinco', 0, 'São Paulo'),
+     (6, 'Vendedora seis', 1, 'São Paulo'),
+     ...
+     ```
+
+3. **dim_carro**:
+   - Os dados sobre os carros foram inseridos na tabela `dim_carro`, com os 
+     campos `idCarro`, `classiCarro`, `marcaCarro`, `modeloCarro`, 
+     `anoCarro`, `idCombustivel` e `tipoCombustivel`.
+   - Exemplo de inserção:
+     ```
+     (98, 'AKJHKN98JY76539', 'Fiat', 'Fiat Uno', 2000, 1, 'Gasolina'),
+     (99, 'IKJHKN98JY76539', 'Fiat', 'Fiat Palio', 2010, 1, 'Gasolina'),
+     ...
+     ```
+
+4. **dim_data**:
+   - A tabela `dim_data` recebeu registros de datas, com os campos 
+     `idData`, `ano`, `mes`, `dia` e `hora`, correspondendo a eventos 
+     específicos relacionados às locações.
+   - Exemplo de inserção:
+     ```
+     (1, 2015, 01, 10, '10:00'),
+     (2, 2015, 01, 12, '10:00'),
+     ...
+     ```
+
+DADOS INSERIDOS NA TABELA DE FATO:
+Além das tabelas dimensionais, a tabela de fato `fato_locacao` também foi 
+populada com os dados das transações de locação. Estes registros incluem 
+as chaves estrangeiras das tabelas de dimensão e métricas específicas das 
+locações, como a quantidade de diárias e o valor da diária.
+
+- Campos inseridos: `idLocacao`, `idCliente`, `idCarro`, `kmAtualCarro`, 
+  `idVendedor`, `idDataLocacao`, `idDataEntrega`, `qtdDiaria`, `vlrDiaria`.
+- Exemplo de inserção:
+     ```
+     (1, 2, 98, 25412, 5, 1, 2, 2, 100),
+     (2, 2, 98, 29450, 5, 3, 4, 2, 100),
+     ...
+     ```
+
+BENEFÍCIOS DA POPULAÇÃO DE DADOS:
+1. **VALIDAÇÃO DO MODELO**: A inserção de dados reais permitiu validar o 
+ modelo dimensional, garantindo que as chaves estrangeiras e a integridade 
+ referencial estejam corretamente implementadas.
+
+2. **PREPARAÇÃO PARA ANÁLISES**: Com as tabelas populadas, o modelo dimensional 
+ está agora pronto para suportar consultas analíticas e relatórios, permitindo 
+ a extração de insights a partir dos dados inseridos.
+
+3. **FLEXIBILIDADE PARA FUTUROS AJUSTES**: O processo de inserção de dados 
+ também facilitou a identificação de possíveis necessidades de ajustes no 
+ modelo, preparando-o para futuras expansões ou refinamentos.
+
+=========================================================
+

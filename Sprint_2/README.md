@@ -9,24 +9,74 @@ Neste arquivo você irá apresentar suas entregas da Sprint corrente. Observe qu
  - O diretório **desafio** é o local onde você irá armazenar a resolução do que se pede no desafio, todos recursos que você considerar importante deverá está dentro desse diretório.
 
 Utilize o arquivo README.md da Sprint para organizar todas as suas entregas. Faça referência aos arquivos de código-fonte. Evite colocar código diretamente no Markdown pois dificulta nossa avaliação. -->
+ 
+<div style="text-align: justify;">
 
-<!-- 
 # Exercícios
 
+## Casos de Estudo: "Biblioteca" e "Loja"
 
-1. ...
-[Resposta Ex1.](exercicios/ex1.txt)
+Os exercícios envolvem a execução de scripts SQL para resolver uma série de tarefas. Os resultados das consultas foram exportados para arquivos CSV.
 
+- **Scripts SQL**:
+  - `biblioteca_script.sql`: Script com a resolução dos exercícios referentes à base de dados da biblioteca.
+  - `loja_script.sql`: Script com a resolução dos exercícios referentes à base de dados da loja.
 
-2. ...
-[Resposta Ex2.](exercicios/ex2.txt) -->
+- **Resultados (CSV)**:
+  Os resultados das consultas foram exportados para a pasta `saidas` em arquivos CSV. Cada arquivo CSV corresponde a um exercício específico.
+  - `saidas/ex1.csv`: Resultado do exercício 1.
+  - `saidas/ex2.csv`: Resultado do exercício 2.
+  - `saidas/ex3.csv`: Resultado do exercício 3.
+  - `saidas/ex4.csv`: Resultado do exercício 4.
+  - `saidas/ex5.csv`: Resultado do exercício 5.
+  - `saidas/ex6.csv`: Resultado do exercício 6.
+  - `saidas/ex7.csv`: Resultado do exercício 7.
+  - `saidas/ex8.csv`: Resultado do exercício 8.
+  - `saidas/ex9.csv`: Resultado do exercício 9.
+  - `saidas/ex10.csv`: Resultado do exercício 10.
+  - `saidas/ex11.csv`: Resultado do exercício 11.
+  - `saidas/ex12.csv`: Resultado do exercício 12.
+  - `saidas/ex13.csv`: Resultado do exercício 13.
+  - `saidas/ex14.csv`: Resultado do exercício 14.
+  - `saidas/ex15.csv`: Resultado do exercício 15.
+  - `saidas/ex16.csv`: Resultado do exercício 16.
 
-<div style="text-align: justify;">
+## Exercício II - Exportação de Dados
+
+O Exercício II envolve a exportação dos resultados de duas consultas específicas para arquivos CSV, com diferentes separadores de campo.
+
+### Etapa 1
+
+Exportar o resultado da query que obtém os 10 livros mais caros para um arquivo CSV. Utilizar o caractere `;` (ponto e vírgula) como separador.
+
+- **Script SQL**:
+  - `script_etapa1.sql`: Script com a query para obter os 10 livros mais caros.
+- **Resultado (CSV)**:
+  - `etapa1.csv`: Resultado da query, exportado com `;` como separador.
+
+### Etapa 2
+
+Exportar o resultado da query que obtém as 5 editoras com maior quantidade de livros na biblioteca para um arquivo CSV. Utilizar o caractere `|` (pipe) como separador.
+
+- **Script SQL**:
+  - `script_etapa2.sql`: Script com a query para obter as 5 editoras com maior quantidade de livros.
+- **Resultado (CSV)**:
+  - `etapa2.csv`: Resultado da query, exportado com `|` como separador.
+
+## Como Utilizar
+
+1. **Executar os scripts SQL**:
+   - Utilize um cliente SQL (como DBeaver, DataGrip ou o próprio prompt do SQLite) para executar os scripts fornecidos (`biblioteca_script.sql`, `loja_script.sql`, `script_etapa1.sql`, `script_etapa2.sql`).
+
+2. **Visualizar os resultados**:
+   - Os resultados das consultas estão disponíveis nos arquivos CSV dentro das pastas `saidas` e `Ex.II-exportacao_de_dados`. Você pode abrir esses arquivos com qualquer editor de texto ou software de planilhas como Excel, Google Sheets, etc.
 
 # Desafio
 
+O desafio dessa Sprint consiste em duas etapas principais:
 
-O desafio dessa Sprint consiste em processar e gerar relatórios de vendas usando scripts Bash. Para isso, foi necessário criar um script executável que realiza tarefas como a criação de diretórios, cópia e renomeação de arquivos, geração de relatórios, compressão de arquivos e limpeza de arquivos desnecessários. Além disso, o script foi agendado para execução automática diária usando crontab, e um segundo script foi criado para consolidar os relatórios gerados após várias execuções.
+1. **Normalização:** Aplicar as formas normais (1FN, 2FN, 3FN) em uma base de dados existente, organizando os dados de forma mais eficiente e reduzindo redundâncias.
+2. **Modelagem Dimensional:** Converter o modelo relacional normalizado em um modelo dimensional, que é mais adequado para análises e relatórios.
 
 Você pode acessar o README do desafio na subpasta `Desafio` usando o link abaixo:
 
@@ -34,98 +84,61 @@ Você pode acessar o README do desafio na subpasta `Desafio` usando o link abaix
 - [README do Desafio](Desafio/README.md)
 
 
-
-
 # Evidências
 
-Ao desenvolver o desafio, dividi o trabalho em etapas para mostrar o progresso e as mudanças no código ao longo do desenvolvimento. Abaixo estão as evidências das diferentes fases do desenvolvimento:
+Abaixo estão as evidências visuais das etapas do projeto de normalização e transformação de um banco de dados em modelo dimensional, bem como a resolução de exercícios da plataforma Udemy:
 
-## Etapa 1
+## Exercícios da Plataforma Udemy
 
-- **Código de Ordenação**
+Nas pastas `evidencias/ex_biblioteca` e `evidencias/ex_loja`, estão armazenados os prints que documentam a resolução dos exercícios 1 ao 16 da plataforma Udemy. Esses exercícios foram fundamentais para reforçar os conceitos utilizados na normalização e modelagem dimensional do banco de dados.
 
-  ![Código de Ordenação](evidencias/codigo-sort.png)
-  *Print de trecho do código onde eu tinha ordenado a coluna de datas e pego a data mais antiga e mais recente. Essa abordagem foi modificada posteriormente.*
+## Diagramas do Projeto
 
-- **Relatório Inicial**
+### 1. Diagrama Inicial
+- **Arquivo:** `evidencias/diagrama_inicial.png`
+- **Descrição:** Este diagrama mostra a estrutura original da tabela `tb_locacao` antes do início do processo de normalização. Ele serve como base para as modificações realizadas nas etapas subsequentes.
 
-  ![Relatório Etapa 1](evidencias/relatorio-etapa-1.png)
-  *Print do relatório gerado por execução manual no dia 1.*
+  ![Diagrama Inicial](evidencias/diagrama_inicial.png)
 
-- **Execução Manual do Script**
+### 2. Diagrama 2FN
+- **Arquivo:** `evidencias/2FN.png`
+- **Descrição:** Após a normalização da tabela para a Segunda Forma Normal (2FN), este diagrama foi gerado para ilustrar a nova estrutura do banco de dados, onde as redundâncias e dependências parciais foram eliminadas.
 
-  ![Execução Manual do Script](evidencias/etapa1_linha_comando_todos.png)
-  *Print do comando com execução manual do script `processamento_de_vendas.sh` rodando três vezes com diferentes arquivos CSV.*
+  ![Diagrama 2FN](evidencias/2FN.png)
 
-## Etapa 2
+### 3. Diagrama 3FN
+- **Arquivo:** `evidencias/normalizada.png`
+- **Descrição:** Este diagrama representa o banco de dados após a normalização para a Terceira Forma Normal (3FN), onde todas as dependências transitivas foram removidas, garantindo que todos os atributos não-chave dependam apenas da chave primária.
 
-- **Crontab - Edição**
+  ![Diagrama 3FN](evidencias/normalizada.png)
 
-  ![Crontab - Edição](evidencias/cron-etapa2.png)
-  *Print do texto na aba de edição do `crontab` para agendamento do script `processamento_de_vendas.sh` para o horário do desafio e para um horário próximo para testes.*
+### 4. Diagrama Dimensional
+- **Arquivo:** `evidencias/dimensional.png`
+- **Descrição:** A transformação para o modelo dimensional é representada neste diagrama. Ele ilustra a nova organização dos dados em tabelas de fato e de dimensão, otimizada para consultas analíticas e relatórios.
 
-- **Crontab - Listagem**
+  ![Diagrama Dimensional](evidencias/dimensional.png)
 
-  ![Crontab - Listagem](evidencias/cron-l-etapa2.png)
-  *Print do crontab após o comando `crontab -l`, mostrando os horários agendados para o script.*
+## Logs de Execução
 
-- **Logs - Erro de Crontab**
+### 1. Logs da Criação do Modelo Dimensional
+- **Arquivo:** `evidencias/log_criacao_dimencional.png`
+- **Descrição:** Este log foi gerado após a execução do script que cria as tabelas do modelo dimensional. Ele documenta a execução bem-sucedida das operações SQL e a criação das tabelas.
 
-  ![Logs - Erro de Crontab](evidencias/log_etapa-2.png)
-  *Print do log ao tentar usar `crontab`, mostrando erro devido ao uso de caminhos relativos.*
+  ![Log Criação Dimensional](evidencias/log_criacao_dimencional.png)
 
-- **Execução por Linha de Comando**
+### 2. Logs da Inserção de Dados
+- **Arquivo:** `evidencias/log_insercao_dados.png`
+- **Descrição:** Este log registra as operações realizadas durante a inserção de dados nas tabelas do modelo dimensional, comprovando que os dados foram corretamente migrados e distribuídos entre as tabelas de fato e de dimensão.
 
-  ![Execução por Linha de Comando](evidencias/execucao-por-linha-de-comando.png)
-  *Execução por linha de comando na etapa para verificar o funcionamento do script após mover os arquivos para uma nova pasta.*
+  ![Log Inserção Dados](evidencias/log_insercao_dados.png)
 
-## Etapa 3
+### 3. Logs da Criação de Views
+- **Arquivo:** `evidencias/log_criacao_views.png`
+- **Descrição:** Este log mostra as operações executadas para a criação das views no modelo dimensional. As views foram criadas para facilitar a consulta e a agregação de dados, tornando o modelo mais acessível para análises.
 
-- **Crontab - Edição**
+  ![Log Criação Views](evidencias/log_criacao_views.png)
 
-  ![Crontab - Edição Etapa 3](evidencias/cron-etapa-3.png)
-  *Print do crontab após o comando `crontab -l` para verificar a configuração do horário de execução para a etapa 3.*
-
-- **Relatório de Execução Manual**
-
-  ![Relatório Execução Manual](evidencias/relatorio_execucao_manual_csv2.png)
-  *Print do relatório gerado após executar manualmente o script `processamento_de_vendas.sh` com `dados_de_venda_1.csv`.*
-
-- **Logs de Execução Manual**
-
-  ![Logs Execução Manual](evidencias/logs_execucao_manual_csv2.png)
-  *Print do log gerado após executar manualmente o script `processamento_de_vendas.sh` com `dados_de_venda_1.csv`.*
-
-- **Log de Agendamento no Primeiro Dia**
-
-  ![Log Agendamento Dia 1](evidencias/log_agendamento_dia1.png)
-  *Print do log após execução agendada para as 15:27 no primeiro dia.*
-
-- **Relatório do Primeiro Dia Agendado**
-
-  ![Relatório Dia 1 Agendado](evidencias/relatorio_dia1_agendado.png)
-  *Print do relatório de saída após execução agendada para as 15:27 no primeiro dia.*
-
-- **Log de Execução Após Três Dias**
-
-  ![Log Dia 3](evidencias/log_dia3.png)
-  *Logs após três dias de execução agendada, incluindo execuções de teste em outros horários.*
-
-## Etapa Final
-
-- **Erro no Relatório Final**
-
-  ![Erro Relatório Final](evidencias/erro_relatório_final.png)
-  *Print do comando da execução do script `consolidador_de_processamento_de_vendas.sh` que deu erro devido ao caminho absoluto.*
-
-- **Criação do Relatório Final**
-
-  ![Criação Relatório Final](evidencias/criacao_relatorio_final.png)
-  *Print do comando da execução do script `consolidador_de_processamento_de_vendas.sh` após modificação para considerar o local onde o script está localizado.*
-
-
-
-
+<!--
 # Certificados
 
 ## Data & Analytics com AWS
@@ -143,5 +156,5 @@ Certificado obtido na plataforma Udemy, voltado para desenvolvedores, cobrindo t
 
 ![Linux para Desenvolvedores](certificados/Linux_para_Desenvolvedores.jpg)
 
-
+-->
 </div>

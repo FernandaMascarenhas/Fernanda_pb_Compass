@@ -1,0 +1,68 @@
+=========================================================
+                  RELATÓRIO - ETAPA 1
+=========================================================
+
+INTRODUÇÃO:
+A etapa I do projeto consistiu na normalização da tabela tb_locacao, que se 
+encontrava na primeira forma normal (1FN), para a segunda forma normal (2FN). 
+O objetivo dessa normalização é eliminar redundâncias e dependências parciais, 
+garantindo uma melhor integridade e consistência dos dados.
+
+ANÁLISE DA TABELA ORIGINAL TB_LOCACAO:
+A tabela tb_locacao original apresentava diversas informações redundantes, 
+como os dados do cliente, do carro e do vendedor, repetidos em cada registro 
+de locação. Essa redundância viola o princípio da 2FN, que estabelece que 
+um atributo não-chave deve depender funcionalmente de toda a chave primária.
+
+POR QUE A TABELA ORIGINAL ESTAVA NA 1FN?
+1. ATOMICIDADE: Cada atributo da tabela armazenava um único valor atômico.
+2. CHAVE PRIMÁRIA: A tabela possuía uma chave primária bem definida (idLocacao).
+3. NÃO HAVIA GRUPOS REPETITIVOS: Não existiam grupos de campos que se 
+   repetiam para cada ocorrência da chave primária.
+
+-------------------------------------
+  PROCESSO DE NORMALIZAÇÃO PARA 2FN
+-------------------------------------
+Para normalizar a tabela tb_locacao para a 2FN, foi necessário:
+
+1. IDENTIFICAÇÃO DAS DEPENDÊNCIAS FUNCIONAIS:
+   - Foram identificadas as dependências funcionais entre os atributos da tabela. 
+     Por exemplo:
+     - idLocacao → dataLocacao, horaLocacao, qtdDiaria, vlrDiaria, dataEntrega, horaEntrega
+     - idCliente → nomeCliente, cidadeCliente, estadoCliente, paisCliente
+     - idCarro → kmCarro, classiCarro, marcaCarro, modeloCarro, anoCarro, idCombustivel, tipoCombustivel
+     - idVendedor → nomeVendedor, sexoVendedor, estadoVendedor
+
+2. CRIAÇÃO DE NOVAS TABELAS:
+   - TABELA CLIENTE: Contém os dados dos clientes (idCliente, nomeCliente, 
+     cidadeCliente, estadoCliente, paisCliente).
+
+   - TABELA CARRO: Contém os dados dos carros (idCarro, kmCarro, classiCarro, 
+     marcaCarro, modeloCarro, anoCarro, idCombustivel, tipoCombustivel).
+
+   - TABELA VENDEDOR: Contém os dados dos vendedores (idVendedor, nomeVendedor, 
+     sexoVendedor, estadoVendedor).
+
+   - TABELA LOCAÇÃO: Contém as informações específicas da locação (idLocacao, 
+     idCliente, idCarro, idVendedor, dataLocacao, horaLocacao, qtdDiaria, 
+     vlrDiaria, dataEntrega, horaEntrega).
+
+3. DEFINIÇÃO DAS CHAVES ESTRANGEIRAS:
+   - Foram definidas as chaves estrangeiras nas tabelas Locação para 
+     referenciar as chaves primárias das tabelas Cliente, Carro e Vendedor, 
+     estabelecendo assim os relacionamentos entre as tabelas.
+
+BENEFÍCIOS DA NORMALIZAÇÃO:
+1. ELIMINAÇÃO DA REDUNDÂNCIA: Ao dividir a tabela original em várias tabelas 
+   menores, a redundância de dados foi eliminada, o que reduz o espaço de 
+   armazenamento e a possibilidade de inconsistências.
+
+2. MELHORA NA INTEGRIDADE DOS DADOS: A normalização garante que cada atributo 
+   dependa funcionalmente da chave primária, o que contribui para a integridade 
+   dos dados e facilita a manutenção do banco de dados.
+
+3. FACILIDADE DE CONSULTA E ATUALIZAÇÃO: As consultas e atualizações tornam-se 
+   mais eficientes, pois é possível acessar e modificar os dados de forma mais 
+   precisa e localizada.
+
+=========================================================

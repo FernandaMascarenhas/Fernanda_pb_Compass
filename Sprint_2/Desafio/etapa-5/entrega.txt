@@ -1,0 +1,92 @@
+=========================================================
+                  RELATÓRIO - ETAPA 5
+=========================================================
+
+INTRODUÇÃO:
+Na Etapa V do projeto, foram criadas diversas views no banco de dados 
+para facilitar a análise e extração de informações relevantes. Essas 
+views são baseadas nas tabelas dimensionais e fato, permitindo a 
+agregação e visualização dos dados de forma eficiente.
+
+VIEWS CRIADAS:
+
+1. vw_total_gasto_cliente:
+   - Objetivo: Mostrar o total de diárias e o valor total pago por cada cliente.
+   - Consulta SQL:
+     ```
+     CREATE VIEW vw_total_gasto_cliente AS
+     SELECT c.nomeCliente, SUM(f.qtdDiaria * f.vlrDiaria) AS totalGasto
+     FROM fato_locacao f
+     JOIN dim_cliente c ON f.idCliente = c.idCliente
+     GROUP BY c.nomeCliente;
+     ```
+   - Resultado: Esta view retorna o nome de cada cliente junto com o total 
+     gasto em locações, considerando a quantidade de diárias multiplicada pelo 
+     valor da diária.
+
+2. vw_locacoes_por_mes:
+   - Objetivo: Apresentar a quantidade de locações realizadas em cada mês.
+   - Consulta SQL:
+     ```
+     CREATE VIEW vw_locacoes_por_mes AS
+     SELECT d.mes, COUNT(f.idLocacao) AS totalLocacoes
+     FROM fato_locacao f
+     JOIN dim_data d ON f.idDataLocacao = d.idData
+     GROUP BY d.mes;
+     ```
+   - Resultado: Esta view permite visualizar a quantidade de locações 
+     realizadas em cada mês do ano.
+
+3. vw_locacoes_por_vendedor:
+   - Objetivo: Mostrar o total de locações realizadas por cada vendedor.
+   - Consulta SQL:
+     ```
+     CREATE VIEW vw_locacoes_por_vendedor AS
+     SELECT v.nomeVendedor, COUNT(f.idLocacao) AS totalLocacoes
+     FROM fato_locacao f
+     JOIN dim_vendedor v ON f.idVendedor = v.idVendedor
+     GROUP BY v.nomeVendedor;
+     ```
+   - Resultado: A view fornece uma visão clara de quantas locações cada 
+     vendedor realizou, permitindo avaliar seu desempenho.
+
+4. vw_clientes_mais_frequentes:
+   - Objetivo: Listar os clientes que mais realizaram locações.
+   - Consulta SQL:
+     ```
+     CREATE VIEW vw_clientes_mais_frequentes AS
+     SELECT c.nomeCliente, COUNT(f.idLocacao) AS totalLocacoes
+     FROM fato_locacao f
+     JOIN dim_cliente c ON f.idCliente = c.idCliente
+     GROUP BY c.nomeCliente
+     ORDER BY totalLocacoes DESC;
+     ```
+   - Resultado: Esta view classifica os clientes pelo número de locações 
+     realizadas, destacando os mais frequentes.
+
+5. vw_media_km_por_ano_carro:
+   - Objetivo: Apresentar a média de quilometragem por ano de fabricação dos carros.
+   - Consulta SQL:
+     ```
+     CREATE VIEW vw_media_km_por_ano_carro AS
+     SELECT ca.anoCarro, AVG(f.kmAtualCarro) AS kmMedio
+     FROM fato_locacao f
+     JOIN dim_carro ca ON f.idCarro = ca.idCarro
+     GROUP BY ca.anoCarro;
+     ```
+   - Resultado: A view mostra a média de quilometragem dos carros 
+     agrupados pelo ano de fabricação, ajudando a entender o desgaste 
+     médio dos veículos ao longo do tempo.
+
+BENEFÍCIOS DAS VIEWS CRIADAS:
+1. FACILIDADE DE ANÁLISE: As views criadas nesta etapa permitem uma 
+análise detalhada e eficiente dos dados relacionados às locações, clientes, 
+vendedores e veículos.
+
+2. SUPORTE A RELATÓRIOS: As views são fundamentais para gerar relatórios 
+que apoiem a tomada de decisões no contexto do projeto.
+
+3. OTIMIZAÇÃO DE CONSULTAS: As views permitem consultas mais rápidas e 
+organizadas, otimizando o tempo de resposta para as análises desejadas.
+
+=========================================================

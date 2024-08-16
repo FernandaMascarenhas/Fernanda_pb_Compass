@@ -1,0 +1,94 @@
+=========================================================
+                  RELATÓRIO - ETAPA 3
+=========================================================
+
+INTRODUÇÃO:
+Na etapa III do projeto, o banco de dados foi transformado para um modelo 
+dimensional. O objetivo desta transformação foi otimizar a estrutura do banco 
+de dados para análises e relatórios, facilitando a consulta e a agregação de 
+dados. Este modelo é particularmente útil para sistemas de Business Intelligence 
+e Data Warehousing.
+
+MODELO DIMENSIONAL:
+O modelo dimensional foi implementado com base nas práticas de modelagem de 
+dados em estrela. Nesta abordagem, as tabelas são organizadas em tabelas de 
+dimensão e tabelas de fato. As tabelas de dimensão fornecem o contexto 
+descritivo dos dados, enquanto as tabelas de fato armazenam os dados transacionais 
+ou métricos.
+
+1. TABELAS DE DIMENSÃO:
+   - dim_cliente: Armazena informações detalhadas sobre os clientes, 
+     incluindo `idCliente`, `nomeCliente`, `cidade`, `estado`, e `pais`. 
+     Essa tabela permite análises detalhadas sobre os clientes, como a 
+     distribuição geográfica e demográfica.
+   
+   - dim_carro: Contém dados sobre os carros, com atributos como 
+     `idCarro`, `classiCarro`, `marcaCarro`, `modeloCarro`, `anoCarro`, 
+     e `tipoCombustivel`. Esta tabela ajuda na análise do desempenho de 
+     diferentes tipos e modelos de carros.
+   
+   - dim_vendedor: Guarda informações sobre os vendedores, incluindo 
+     `idVendedor`, `nomeVendedor`, `sexoVendedor`, e `estadoVendedor`. 
+     Facilita análises de desempenho por vendedor e por região.
+
+   - dim_data: Contém dados sobre datas, com os atributos `idData`, 
+     `ano`, `mes`, `dia`, e `hora`. Esta tabela é essencial para a análise 
+     temporal dos dados de locação, como a sazonalidade e padrões de vendas.
+
+2. TABELA DE FATO:
+   - fato_locacao: Armazena as informações transacionais das locações de 
+     carros, incluindo `idLocacao`, `idCliente`, `idCarro`, `kmAtualCarro`, 
+     `idVendedor`, `idDataLocacao`, `idDataEntrega`, `qtdDiaria`, e `vlrDiaria`. 
+     Esta tabela é central para o modelo dimensional, pois combina as chaves 
+     estrangeiras das tabelas de dimensão com os dados métricos das locações.
+
+TABELAS DESNORMALIZADAS:
+Para atingir o modelo dimensional, foi necessário desnormalizar algumas tabelas, 
+simplificando a estrutura para otimizar a consulta e agregação de dados. 
+
+A desnormalização envolveu a incorporação de atributos adicionais nas tabelas 
+de dimensão, eliminando a necessidade de realizar múltiplos joins complexos 
+durante as consultas. Isso foi feito principalmente nas tabelas relacionadas a 
+clientes, carros e datas, conforme descrito a seguir:
+
+1. **dim_cliente**: 
+   - Os atributos `cidade`, `estado`, e `pais` foram incorporados diretamente 
+     na tabela de clientes, eliminando a necessidade de uma tabela separada 
+     para endereços. Essa desnormalização permite consultas rápidas sobre 
+     a localização dos clientes sem precisar de múltiplas junções.
+
+2. **dim_carro**: 
+   - A tabela de carros foi desnormalizada para incluir o tipo de combustível 
+     (`tipoCombustivel`) diretamente, em vez de manter uma referência a uma 
+     tabela separada de combustíveis. Isso facilita a análise direta do tipo 
+     de combustível usado por cada carro, simplificando o modelo.
+
+3. **dim_data**: 
+   - A tabela de datas foi organizada para armazenar todos os componentes 
+     temporais (`ano`, `mes`, `dia`, `hora`) em uma única estrutura, evitando 
+     a necessidade de tabelas separadas para datas e horas. Essa desnormalização 
+     facilita análises temporais detalhadas em uma única consulta.
+
+A desnormalização dessas tabelas resultou em um modelo dimensional mais eficiente 
+e orientado para consultas analíticas, melhorando a performance e a acessibilidade 
+dos dados.
+
+BENEFÍCIOS DO MODELO DIMENSIONAL:
+1. OTIMIZAÇÃO PARA CONSULTAS ANALÍTICAS: O modelo dimensional é 
+   projetado para suportar consultas analíticas complexas de forma eficiente. 
+   A estrutura em estrela permite a realização de consultas rápidas e a 
+   agregação de dados sem a necessidade de múltiplos joins complexos.
+
+2. FACILIDADE NA AGREGAÇÃO DE DADOS: Com as tabelas de dimensão separadas 
+   das tabelas de fato, o modelo dimensional facilita a agregação e análise 
+   dos dados em diferentes níveis, como por tempo, localização e tipo de carro.
+
+3. ESCALABILIDADE: O modelo dimensional pode ser facilmente expandido 
+   para incluir novas dimensões ou adicionar novas métricas, tornando-o 
+   adequado para crescer com as necessidades do negócio.
+
+4. MELHORIA NA PERFORMANCE: A estrutura simplificada e a organização 
+   das tabelas em um formato de estrela reduzem o tempo de resposta das 
+   consultas, melhorando a performance geral do sistema.
+
+=========================================================

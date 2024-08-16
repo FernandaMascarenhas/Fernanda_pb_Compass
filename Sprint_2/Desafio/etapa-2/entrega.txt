@@ -1,0 +1,72 @@
+=========================================================
+                  RELATÓRIO - ETAPA 2
+=========================================================
+
+INTRODUÇÃO:
+Na etapa II do projeto, foi realizada a normalização do banco de dados para a 
+Terceira Forma Normal (3FN). O objetivo dessa etapa foi eliminar quaisquer 
+dependências transitivas que ainda pudessem existir após a normalização para 
+a 2FN, garantindo que todos os atributos não-chave dependam apenas da chave 
+primária e de nenhuma outra coluna.
+
+-------------------------------------
+  PROCESSO DE NORMALIZAÇÃO PARA 3FN
+-------------------------------------
+Após a normalização para a 2FN, as tabelas já estavam organizadas de modo que 
+cada atributo não-chave dependia funcionalmente de toda a chave primária. 
+No entanto, ainda havia a necessidade de assegurar que todos os atributos 
+não fossem dependentes de outras colunas que não fossem a chave primária, 
+eliminando assim dependências transitivas.
+
+1. ELIMINAÇÃO DE DEPENDÊNCIAS TRANSITIVAS:
+   - A Terceira Forma Normal (3FN) exige que não existam dependências 
+     transitivas, ou seja, um atributo não deve depender de outro atributo 
+     não-chave. No processo de normalização, foram feitas as seguintes 
+     revisões:
+   
+   - A tabela `locacao` foi cuidadosamente analisada para garantir que cada 
+     atributo dependesse diretamente da chave primária `idLocacao` e não de 
+     outros atributos como `idCarro`, `idCliente`, ou `idVendedor`, que já 
+     possuem suas próprias tabelas relacionadas.
+
+2. ADEQUAÇÃO DOS RELACIONAMENTOS:
+   - Os relacionamentos entre as tabelas foram revisados para garantir que 
+     cada uma armazenasse apenas os dados diretamente relacionados à sua 
+     chave primária. Por exemplo, a tabela `cliente` contém apenas informações 
+     específicas sobre os clientes, enquanto as informações de endereços são 
+     armazenadas na tabela `endereco`, eliminando assim qualquer redundância.
+
+QUILOMETRAGEM:
+Durante a análise e modelagem dos dados, identifiquei que a quilometragem do 
+carro é uma informação variável a cada locação. Inicialmente, essa quilometragem 
+foi considerada um atributo da tabela `carro`, mas isso se mostrou ineficaz 
+porque a quilometragem varia a cada nova locação, não sendo uma característica 
+fixa do veículo. Para resolver essa questão, decidi criar uma tabela própria 
+para a quilometragem. Essa tabela tem relacionamentos tanto com a tabela de 
+carros quanto com a tabela de locações, permitindo armazenar a quilometragem 
+registrada no momento de cada locação. Essa escolha foi justificada pela 
+necessidade de um histórico preciso da quilometragem, o que é crucial para 
+análises de uso e manutenção dos veículos, além de preservar a integridade 
+dos dados, evitando redundâncias ou inconsistências no modelo dimensional.
+
+BENEFÍCIOS DA NORMALIZAÇÃO PARA 3FN:
+1. INTEGRIDADE MÁXIMA DOS DADOS: Com a normalização para a 3FN, o banco de 
+   dados alcançou um alto nível de integridade, onde cada atributo depende 
+   exclusivamente da chave primária da tabela, eliminando ambiguidades e 
+   possíveis inconsistências.
+
+2. REDUÇÃO DE REDUNDÂNCIAS: A 3FN assegura que todas as redundâncias são 
+   removidas, o que melhora o desempenho do banco de dados e facilita a 
+   manutenção, uma vez que as atualizações são centralizadas e não duplicadas 
+   em múltiplas tabelas.
+
+3. FACILIDADE DE EXPANSÃO: O modelo normalizado até a 3FN permite maior 
+   flexibilidade na expansão do banco de dados. Novas tabelas e relações 
+   podem ser introduzidas sem comprometer a integridade do banco de dados.
+
+ADEQUAÇÃO A OUTRAS FORMAS NORMAIS:
+Enquanto o banco de dados normalizado até a 3FN oferece um excelente equilíbrio 
+entre integridade dos dados e desempenho, há formas normais adicionais, como 
+a Quarta Forma Normal (4FN) e a Quinta Forma Normal (5FN), que se aplicam em 
+casos mais específicos. No entanto, para este projeto, a 3FN é considerada 
+adequada, conforme orientado em monitoria.
