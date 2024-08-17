@@ -19,27 +19,27 @@ Utilize o arquivo README.md da Sprint para organizar todas as suas entregas. Fa�
 Os exercícios envolvem a execução de scripts SQL para resolver uma série de tarefas. Os resultados das consultas foram exportados para arquivos CSV.
 
 - **Scripts SQL**:
-  - `biblioteca_script.sql`: Script com a resolução dos exercícios referentes à base de dados da biblioteca.
-  - `loja_script.sql`: Script com a resolução dos exercícios referentes à base de dados da loja.
+  - `exercicios/biblioteca_script.sql`: Script com a resolução dos exercícios referentes à base de dados da biblioteca.
+  - `exercicios/loja_script.sql`: Script com a resolução dos exercícios referentes à base de dados da loja.
 
 - **Resultados (CSV)**:
-  Os resultados das consultas foram exportados para a pasta `saidas` em arquivos CSV. Cada arquivo CSV corresponde a um exercício específico.
-  - `saidas/ex1.csv`: Resultado do exercício 1.
-  - `saidas/ex2.csv`: Resultado do exercício 2.
-  - `saidas/ex3.csv`: Resultado do exercício 3.
-  - `saidas/ex4.csv`: Resultado do exercício 4.
-  - `saidas/ex5.csv`: Resultado do exercício 5.
-  - `saidas/ex6.csv`: Resultado do exercício 6.
-  - `saidas/ex7.csv`: Resultado do exercício 7.
-  - `saidas/ex8.csv`: Resultado do exercício 8.
-  - `saidas/ex9.csv`: Resultado do exercício 9.
-  - `saidas/ex10.csv`: Resultado do exercício 10.
-  - `saidas/ex11.csv`: Resultado do exercício 11.
-  - `saidas/ex12.csv`: Resultado do exercício 12.
-  - `saidas/ex13.csv`: Resultado do exercício 13.
-  - `saidas/ex14.csv`: Resultado do exercício 14.
-  - `saidas/ex15.csv`: Resultado do exercício 15.
-  - `saidas/ex16.csv`: Resultado do exercício 16.
+  Os resultados das consultas foram exportados para a pasta `exercicios/saidas` em arquivos CSV. Cada arquivo CSV corresponde a um exercício específico.
+  - `exercicios/saidas/ex1.csv`: Resultado do exercício 1.
+  - `exercicios/saidas/ex2.csv`: Resultado do exercício 2.
+  - `exercicios/saidas/ex3.csv`: Resultado do exercício 3.
+  - `exercicios/saidas/ex4.csv`: Resultado do exercício 4.
+  - `exercicios/saidas/ex5.csv`: Resultado do exercício 5.
+  - `exercicios/saidas/ex6.csv`: Resultado do exercício 6.
+  - `exercicios/saidas/ex7.csv`: Resultado do exercício 7.
+  - `exercicios/saidas/ex8.csv`: Resultado do exercício 8.
+  - `exercicios/saidas/ex9.csv`: Resultado do exercício 9.
+  - `exercicios/saidas/ex10.csv`: Resultado do exercício 10.
+  - `exercicios/saidas/ex11.csv`: Resultado do exercício 11.
+  - `exercicios/saidas/ex12.csv`: Resultado do exercício 12.
+  - `exercicios/saidas/ex13.csv`: Resultado do exercício 13.
+  - `exercicios/saidas/ex14.csv`: Resultado do exercício 14.
+  - `exercicios/saidas/ex15.csv`: Resultado do exercício 15.
+  - `exercicios/saidas/ex16.csv`: Resultado do exercício 16.
 
 ## Exercício II - Exportação de Dados
 
@@ -50,18 +50,22 @@ O Exercício II envolve a exportação dos resultados de duas consultas específ
 Exportar o resultado da query que obtém os 10 livros mais caros para um arquivo CSV. Utilizar o caractere `;` (ponto e vírgula) como separador.
 
 - **Script SQL**:
-  - `script_etapa1.sql`: Script com a query para obter os 10 livros mais caros.
+  - `exercicios\Ex.II-exportacao_de_dados/script_etapa1.sql`: Script com a query para obter os 10 livros mais caros.
 - **Resultado (CSV)**:
-  - `etapa1.csv`: Resultado da query, exportado com `;` como separador.
+  - `exercicios\Ex.II-exportacao_de_dados/etapa1.csv`: Resultado da query, exportado com `;` como separador.
 
 ### Etapa 2
 
 Exportar o resultado da query que obtém as 5 editoras com maior quantidade de livros na biblioteca para um arquivo CSV. Utilizar o caractere `|` (pipe) como separador.
 
 - **Script SQL**:
-  - `script_etapa2.sql`: Script com a query para obter as 5 editoras com maior quantidade de livros.
+  - `exercicios\Ex.II-exportacao_de_dados/script_etapa2.sql`: Script com a query para obter as 5 editoras com maior quantidade de livros.
 - **Resultado (CSV)**:
-  - `etapa2.csv`: Resultado da query, exportado com `|` como separador.
+  - `exercicios\Ex.II-exportacao_de_dados/etapa2.csv`: Resultado da query, exportado com `|` como separador.
+
+## Desafios da Trilha Udemy
+
+A pasta `SQL_Udemy` contém a resolução dos desafios desenvolvidos ao longo da trilha SQL para Análise de Dados na plataforma Udemy.
 
 ## Como Utilizar
 
@@ -69,7 +73,7 @@ Exportar o resultado da query que obtém as 5 editoras com maior quantidade de l
    - Utilize um cliente SQL (como DBeaver, DataGrip ou o próprio prompt do SQLite) para executar os scripts fornecidos (`biblioteca_script.sql`, `loja_script.sql`, `script_etapa1.sql`, `script_etapa2.sql`).
 
 2. **Visualizar os resultados**:
-   - Os resultados das consultas estão disponíveis nos arquivos CSV dentro das pastas `saidas` e `Ex.II-exportacao_de_dados`. Você pode abrir esses arquivos com qualquer editor de texto ou software de planilhas como Excel, Google Sheets, etc.
+   - Os resultados das consultas estão disponíveis nos arquivos CSV dentro das pastas `exercicios/saidas` e `Ex.II-exportacao_de_dados`. Você pode abrir esses arquivos com qualquer editor de texto ou software de planilhas como Excel, Google Sheets, etc.
 
 # Desafio
 
@@ -138,23 +142,17 @@ Nas pastas `evidencias/ex_biblioteca` e `evidencias/ex_loja`, estão armazenados
 
   ![Log Criação Views](evidencias/log_criacao_views.png)
 
-<!--
 # Certificados
 
 ## Data & Analytics com AWS
-Certificado obtido pelo curso de Data & Analytics com AWS, por concluir a trilah e desafio da Sprint 1.
+Certificado obtido pelo curso de Data & Analytics com AWS, por concluir a trilha e desafio da Sprint 2.
 
-![Data & Analytics com AWS](certificados/Data_Analytics_PB_AWS_Novo_1_10.jpg)
+![Data & Analytics com AWS - Sprint 2](certificados/Data&Analytics_PB_AWS_Novo_2_10.jpg)
 
-## Git e GitHub do básico ao avançado
-Certificado obtido na plataforma Udemy, cobrindo desde conceitos básicos até avançados sobre Git e GitHub, incluindo controle de versão e colaboração em projetos.
+## SQL para Análise de Dados - Do básico ao avançado
+Certificado obtido na plataforma Udemy, abrangendo conceitos básicos a avançados em SQL para análise de dados.
 
-![Git e GitHub do básico ao avançado](certificados/Git_e_GitHub_do_basico_ao_avancado.jpg)
+![SQL para Análise de Dados](certificados/SQL_para_Analise_de_Dados-Do_basico_ao_avancado.jpg)
 
-## Linux para Desenvolvedores
-Certificado obtido na plataforma Udemy, voltado para desenvolvedores, cobrindo tópicos essenciais sobre o sistema operacional Linux e suas aplicações no desenvolvimento de software.
 
-![Linux para Desenvolvedores](certificados/Linux_para_Desenvolvedores.jpg)
-
--->
 </div>
