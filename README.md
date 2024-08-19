@@ -31,7 +31,7 @@ Sou uma pessoa caseira, mas aprecio momentos em ambientes sociais, onde gosto de
 ## Sprints 
 
 1. [Sprint 1](Sprint_1/README.md)
-<!-- 2. [Sprint 2](Sprint%202/README.md)
-3. [Sprint 3](Sprint%203/README.md)
-4. ... -->
+2. [Sprint 2](Sprint_2/README.md)
+<!-- 3. [Sprint 3](Sprint%203/README.md)
+4. ...  -->
 
