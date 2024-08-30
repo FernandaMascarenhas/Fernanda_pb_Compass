@@ -96,7 +96,17 @@ pip install pandas matplotlib seaborn
    - O número de aplicativos para cada faixa etária foi contado.
    - As contagens foram exibidas em formato de lista e valor.
 
-### Etapa VIII: Gráficos Adicionais
+### Etapa VIII: Gráficos Principais
+
+1. **Gráfico de Linha - Top 5 Categorias com o Maior Número de Aplicativos**:
+   - Foi realizado o cálculo do número de aplicativos para cada categoria.
+   - As 5 categorias com o maior número de aplicativos foram identificadas e visualizadas em um gráfico de linha para facilitar a comparação entre elas.
+
+2. **Gráfico de Área - Distribuição de Aplicativos por Faixa Etária**:
+   - O número de aplicativos foi contabilizado para cada faixa etária.
+   - Um gráfico de área foi criado para visualizar a distribuição de aplicativos entre as diferentes faixas etárias, destacando quais faixas possuem mais aplicativos disponíveis.
+
+### Cálculos Extras
 
 1. **Gráfico de Linhas - Atualizações por Mês**:
    - A coluna `Last Updated` foi convertida para datetime.

@@ -3,16 +3,39 @@
 =========================================================
 
 DESCRIÇÃO:
-Nesta etapa, foram criados dois novos tipos de gráficos utilizando a 
-biblioteca Matplotlib para oferecer uma visualização alternativa dos 
-dados do dataset. Além disso, foram explorados gráficos de dispersão 
-para analisar relações entre variáveis. Os gráficos selecionados foram:
-  
-  1. Gráfico de linha para relacionar atualizações e meses do ano.
-  2. Histograma para visualizar a frequência de cada valor de classificação dos aplicativos.
-  3. GRÁFICOS DE DISPERSÃO
+Nesta etapa, foram criados dois novos gráficos focados nas análises do desafio:
 
-ESTRUTURA DOS GRÁFICOS:
+  1. Gráfico de linha para as 5 categorias com o maior número de aplicativos.
+  2. Gráfico de área para o número de aplicativos em cada faixa etária.
+
+Além disso, foram incluídos cálculos extras utilizando diferentes tipos de gráficos, 
+para uma análise mais aprofundada dos dados do dataset.
+
+ESTRUTURA DOS GRÁFICOS PRINCIPAIS:
+
+1. GRÁFICO DE LINHA PARA AS 5 CATEGORIAS COM O MAIOR NÚMERO DE APLICATIVOS:
+
+    - Contabilizou-se o número de aplicativos para cada categoria.
+    - As 5 categorias com o maior número de aplicativos foram identificadas e 
+      visualizadas em um gráfico de linha.
+    
+    EXPLICAÇÃO:
+      O gráfico de linha ilustra as categorias mais populares no dataset em 
+      termos de número de aplicativos. Cada ponto na linha representa uma 
+      categoria, facilitando a comparação entre elas.
+
+2. GRÁFICO DE ÁREA PARA O NÚMERO DE APLICATIVOS EM CADA FAIXA ETÁRIA:
+
+    - O número de aplicativos foi contabilizado para cada faixa etária.
+    - Utilizou-se um gráfico de área para visualizar a distribuição de aplicativos 
+      entre as diferentes faixas etárias.
+    
+    EXPLICAÇÃO:
+      O gráfico de área destaca visualmente quais faixas etárias possuem mais 
+      aplicativos disponíveis, permitindo uma análise clara da distribuição etária 
+      no dataset.
+
+ESTRUTURA DOS GRÁFICOS EXTRAS:
 
 1. GRÁFICO DE LINHA PARA RELACIONAR ATUALIZAÇÕES E MESES DO ANO:
 
@@ -28,7 +51,7 @@ ESTRUTURA DOS GRÁFICOS:
       dos meses do ano. Os pontos no gráfico representam o número total de 
       atualizações registradas para cada mês. A linha conecta esses pontos, 
       proporcionando uma visão clara das variações sazonais e tendências de 
-      a tualização ao longo do tempo.
+      atualização ao longo do tempo.
 
 2. HISTOGRAMA PARA VISUALIZAR A FREQUÊNCIA DE CADA VALOR DE CLASSIFICAÇÃO DOS APLICATIVOS:
 
