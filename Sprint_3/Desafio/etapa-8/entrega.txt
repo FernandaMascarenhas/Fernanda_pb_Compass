@@ -1,0 +1,86 @@
+=========================================================
+                  RELATÓRIO - ETAPA 8
+=========================================================
+
+DESCRIÇÃO:
+Nesta etapa, foram criados dois novos tipos de gráficos utilizando a 
+biblioteca Matplotlib para oferecer uma visualização alternativa dos 
+dados do dataset. Além disso, foram explorados gráficos de dispersão 
+para analisar relações entre variáveis. Os gráficos selecionados foram:
+  
+  1. Gráfico de linha para relacionar atualizações e meses do ano.
+  2. Histograma para visualizar a frequência de cada valor de classificação dos aplicativos.
+  3. GRÁFICOS DE DISPERSÃO
+
+ESTRUTURA DOS GRÁFICOS:
+
+1. GRÁFICO DE LINHA PARA RELACIONAR ATUALIZAÇÕES E MESES DO ANO:
+
+    - A coluna 'Last Updated' foi convertida para o tipo datetime para 
+      extrair o mês de cada atualização.
+    - Foi criado um gráfico de linha para mostrar o número de atualizações 
+      de aplicativos por mês. 
+    - Este gráfico destaca as tendências ao longo do ano e permite 
+      identificar períodos de maior ou menor atividade de atualizações.
+
+    EXPLICAÇÃO:
+      O gráfico de linha ilustra como o número de atualizações varia ao longo 
+      dos meses do ano. Os pontos no gráfico representam o número total de 
+      atualizações registradas para cada mês. A linha conecta esses pontos, 
+      proporcionando uma visão clara das variações sazonais e tendências de 
+      a tualização ao longo do tempo.
+
+2. HISTOGRAMA PARA VISUALIZAR A FREQUÊNCIA DE CADA VALOR DE CLASSIFICAÇÃO DOS APLICATIVOS:
+
+    - Foi criado um histograma para visualizar a distribuição das 
+      classificações dos aplicativos.
+    - As classificações foram filtradas para o intervalo de 0.0 a 5.0, 
+      garantindo a precisão dos dados.
+    
+    EXPLICAÇÃO:
+      O histograma exibe a frequência com que diferentes classificações 
+      aparecem no dataset. Cada barra representa uma faixa de valores de 
+      classificação e a altura da barra indica o número de aplicativos que 
+      caem dentro dessa faixa. Isso ajuda a identificar quais classificações 
+      são mais comuns e se há algum padrão predominante nas avaliações dos aplicativos.
+
+3. GRÁFICOS DE DISPERSÃO:
+
+    a. PRICE VS. RATING:
+       - O gráfico de dispersão 'Price vs. Rating' foi criado para investigar 
+         a relação entre o preço dos aplicativos e suas avaliações.
+       - Cada ponto no gráfico representa um aplicativo, com o preço no eixo x 
+         e a avaliação no eixo y.
+
+       EXPLICAÇÃO:
+         Este gráfico pode mostrar se aplicativos mais caros tendem a ter 
+         melhores ou piores avaliações. A dispersão dos pontos ajuda a visualizar 
+         possíveis correlações entre o preço e a classificação, indicando se existe 
+         alguma tendência geral nesse relacionamento.
+
+    b. RATING VS. REVIEWS:
+       - O gráfico de dispersão 'Rating vs. Reviews' foi criado para analisar se 
+         aplicativos com mais reviews têm avaliações melhores ou piores.
+       - Cada ponto representa um aplicativo, com o número de reviews no eixo x 
+         e a avaliação no eixo y.
+
+       EXPLICAÇÃO:
+         Este gráfico ilustra a relação entre o número de reviews e a classificação 
+         dos aplicativos. Ajuda a determinar se há uma tendência de que aplicativos 
+         com mais reviews tenham avaliações mais altas ou mais baixas, fornecendo 
+         insights sobre como o volume de feedback pode influenciar as avaliações.
+
+    c. RATING VS. INSTALLED:
+       - O gráfico de dispersão 'Rating vs. Installs' foi criado para explorar a 
+         relação entre o número de instalações e a avaliação dos aplicativos.
+       - O eixo x representa o número de instalações, enquanto o eixo y mostra 
+         a classificação.
+
+       EXPLICAÇÃO:
+         Este gráfico mostra se aplicativos com mais instalações tendem a ter 
+         melhores ou piores avaliações. A visualização pode revelar se há uma 
+         correlação entre a popularidade dos aplicativos e suas avaliações. A 
+         escala logarítmica no eixo x pode ser utilizada para lidar com grandes 
+         variações no número de instalações, facilitando a visualização dos dados.
+
+=========================================================

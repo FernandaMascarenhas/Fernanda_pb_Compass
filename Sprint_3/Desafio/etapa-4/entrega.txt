@@ -1,0 +1,38 @@
+=========================================================
+                  RELATÓRIO - ETAPA 4
+=========================================================
+
+DESCRIÇÃO:
+Nesta etapa, o objetivo foi identificar o aplicativo mais caro 
+presente no dataset. Para isso, foi necessário realizar a limpeza 
+da coluna de preços, que inicialmente continha símbolos e não estava 
+no formato numérico. Após a limpeza e conversão, foi possível 
+determinar qual aplicativo tem o maior preço.
+
+ESTRUTURA DO CÓDIGO:
+
+1. REMOÇÃO DO SÍMBOLO DE DÓLAR:
+    - A coluna 'Price' continha o símbolo de dólar ('$'), que foi 
+      removido usando o método `str.replace()`. Essa etapa é crucial 
+      para que os preços possam ser convertidos para um formato numérico.
+
+2. CONVERSÃO PARA TIPO NUMÉRICO:
+    - Após a remoção do símbolo de dólar, a coluna 'Price' foi convertida 
+      para o tipo `float` usando `pd.to_numeric()`. Qualquer erro na 
+      conversão foi substituído por valores NaN, permitindo uma análise 
+      mais precisa dos preços.
+
+3. IDENTIFICAÇÃO DO APP MAIS CARO:
+    - O aplicativo mais caro foi identificado ao encontrar o valor máximo 
+      na coluna 'Price' e filtrar o DataFrame para exibir o aplicativo 
+      correspondente.
+    - A exibição incluiu o nome do aplicativo, a categoria e o preço, 
+      facilitando a visualização do resultado.
+
+PROBLEMAS IDENTIFICADOS:
+    - O problema encontrado foi que a coluna 'Price' não estava em 
+      formato numérico devido à presença do símbolo de dólar. A 
+      conversão adequada para float foi necessária para realizar 
+      a análise correta.
+
+=========================================================

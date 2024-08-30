@@ -1,0 +1,51 @@
+=========================================================
+                  RELATÓRIO - ETAPA 3
+=========================================================
+
+DESCRIÇÃO:
+Nesta etapa, o objetivo foi criar um gráfico de pizza (pie chart) 
+para visualizar a distribuição das categorias de aplicativos no 
+dataset, com base na frequência em que elas aparecem. Foi necessário 
+enfrentar um problema de sobreposição de categorias menores, o que 
+dificultou a visualização clara. Para resolver isso, foi criada uma 
+categoria "Outros" para agrupar as categorias menos frequentes.
+
+ESTRUTURA DO CÓDIGO:
+
+1. CONTAGEM DE CATEGORIAS:
+    - A frequência de cada categoria na coluna 'Category' foi contada 
+      usando `value_counts()`, o que fornece o número de ocorrências 
+      de cada categoria no DataFrame.
+
+2. CRIAÇÃO DO GRÁFICO DE PIZZA INICIAL:
+    - Um gráfico de pizza foi gerado para visualizar a distribuição das 
+      categorias. O gráfico mostra a proporção de cada categoria em 
+      relação ao total, com as porcentagens exibidas e o gráfico ajustado 
+      para ser circular. 
+    - A legenda foi adicionada para identificar cada categoria.
+
+3. PROBLEMA IDENTIFICADO:
+    - Foi identificado que muitas categorias estavam presentes no gráfico, 
+      com categorias menores se sobrepondo e dificultando a visualização. 
+      Isso ocorreu porque o gráfico de pizza não era eficaz para mostrar 
+      claramente todas as categorias pequenas.
+
+4. SOLUÇÃO - AGRUPAMENTO EM "OUTROS":
+    - Para resolver o problema, foi definido um limite (`threshold`) de 3% 
+      para agrupar as categorias menores em uma categoria "Outros". 
+    - Foi calculada a porcentagem de cada categoria e, com base nesse cálculo, 
+      criou-se uma nova coluna chamada 'Category_Grouped', onde as categorias 
+      com porcentagens menores que o limite foram agrupadas como "Outros".
+
+5. CRIAÇÃO DO GRÁFICO DE PIZZA REVISADO:
+    - O gráfico de pizza foi recriado usando as categorias agrupadas. A nova 
+      representação mostra uma distribuição mais clara das categorias principais 
+      e uma seção agrupada para as categorias menos frequentes.
+    - A legenda foi atualizada para refletir as categorias agrupadas.
+
+PROBLEMAS IDENTIFICADOS:
+    - O problema de sobreposição de categorias menores foi resolvido com o 
+      agrupamento em "Outros". A visualização melhorou significativamente, 
+      facilitando a interpretação dos dados.
+
+=========================================================

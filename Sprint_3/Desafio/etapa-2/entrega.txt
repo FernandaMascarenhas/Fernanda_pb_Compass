@@ -1,0 +1,54 @@
+=========================================================
+                  RELATÓRIO - ETAPA 2
+=========================================================
+
+DESCRIÇÃO:
+Nesta etapa, o objetivo foi criar um gráfico de barras que 
+exibe os 5 aplicativos mais instalados com base no número de 
+instalações. Para alcançar esse objetivo, foi necessário limpar 
+e converter a coluna de instalações para um formato numérico 
+apropriado. Após essa limpeza, o DataFrame foi processado para 
+gerar um gráfico que destaca os aplicativos mais populares.
+
+ESTRUTURA DO CÓDIGO:
+
+1. VISUALIZAÇÃO INICIAL DOS DADOS:
+   - A análise inicial dos dados foi realizada para entender 
+     a estrutura do DataFrame `df_cleaned` e verificar o tipo 
+     de dados na coluna 'Installs'.
+
+2. LIMPEZA DA COLUNA 'INSTALS':
+   - A coluna 'Installs' continha valores com vírgulas e o 
+     símbolo '+', que foram removidos para garantir que a 
+     coluna contenha apenas valores numéricos puros.
+
+3. CONVERSÃO PARA TIPO NUMÉRICO:
+   - Após a limpeza, a coluna 'Installs' foi convertida para 
+     um tipo numérico. No entanto, como a coluna estava inicialmente 
+     no tipo `object`, essa conversão foi necessária para que os dados 
+     pudessem ser corretamente manipulados e analisados.
+
+4. ADIÇÃO DE IDENTIFICADOR ÚNICO:
+   - Foi adicionado um identificador único para cada aplicativo, 
+     combinando o nome do aplicativo com o índice do DataFrame. 
+     Isso facilita a identificação dos aplicativos no gráfico.
+
+5. SELEÇÃO DOS TOP 5 APPS:
+   - O DataFrame foi ordenado pela coluna 'Installs' em ordem 
+     decrescente, e os 5 aplicativos com o maior número de 
+     instalações foram selecionados.
+
+6. CRIAÇÃO DO GRÁFICO DE BARRAS:
+   - Um gráfico de barras foi gerado para visualizar os top 5 aplicativos 
+     por número de instalações. As barras foram coloridas em roxo, e os 
+     rótulos dos aplicativos foram rotacionados para melhor visualização.
+
+PROBLEMAS IDENTIFICADOS:
+   - Um problema encontrado foi que a coluna 'Installs' estava no tipo `object`, 
+     o que dificultava a manipulação dos dados para análise. A conversão para 
+     um tipo numérico foi essencial para a realização do gráfico. Além disso, 
+     a conversão para numérico resultou em valores nulos (NaN) para entradas 
+     que não puderam ser convertidas, o que deve ser monitorado para garantir 
+     a precisão da análise.
+
+=========================================================

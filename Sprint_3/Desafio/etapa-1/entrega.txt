@@ -1,0 +1,52 @@
+=========================================================
+                  RELATÓRIO - ETAPA 1
+=========================================================
+
+DESCRIÇÃO:
+Esta é a versão inicial do script de processamento dos 
+dados do Google Play Store, onde realizamos uma série de 
+operações básicas para garantir a integridade dos dados 
+antes de avançarmos para as análises mais detalhadas. 
+Nesta etapa, o foco está na leitura dos dados a partir de 
+um arquivo CSV, remoção de duplicatas e salvamento dos 
+dados limpos para uso futuro.
+
+ESTRUTURA DO CÓDIGO:
+
+1. IMPORTAÇÃO DAS BIBLIOTECAS:
+   - O script começa importando as bibliotecas essenciais 
+     para o processamento de dados e visualização:
+     - **Pandas (`pd`)**: Usada para manipulação e análise de dados.
+     - **Matplotlib (`plt`)**: Destinada à criação de gráficos, 
+       embora ainda não utilizada nesta etapa.
+
+2. LEITURA DO ARQUIVO CSV:
+   - A linha `df = pd.read_csv('googleplaystore.csv')` lê o 
+     arquivo `googleplaystore.csv` e carrega os dados em um 
+     DataFrame Pandas chamado `df`. Este DataFrame é uma 
+     estrutura de dados bidimensional que facilita o processamento 
+     e a análise dos dados. A partir deste ponto, o dataset original 
+     está pronto para ser manipulado.
+
+3. REMOÇÃO DE LINHAS DUPLICADAS:
+   - Com o comando `df_cleaned = df.drop_duplicates()`, o script 
+     remove todas as linhas duplicadas do DataFrame original. As 
+     duplicatas podem ocorrer devido a erros de coleta ou processamento 
+     de dados anteriores, e a remoção delas garante que cada linha do 
+     DataFrame represente uma entrada única e válida.
+
+4. COMPARAÇÃO DO NÚMERO DE LINHAS:
+   - As linhas `print(f"Número de linhas antes: {len(df)}")` e 
+     `print(f"Número de linhas depois: {len(df_cleaned)}")` são 
+     usadas para exibir no terminal o número de linhas antes e 
+     depois da remoção das duplicatas. Isso permite verificar o 
+     impacto da operação de limpeza e quantas entradas duplicadas 
+     foram removidas do dataset.
+
+5. SALVAMENTO DO DATAFRAME LIMPO:
+   - Por fim, o comando `df_cleaned.to_csv('googleplaystore_cleaned.csv', index=False)` 
+     salva o DataFrame limpo, agora sem duplicatas, em um novo arquivo chamado 
+     `googleplaystore_cleaned.csv`. A opção `index=False` impede 
+     que o índice das linhas seja incluído no arquivo CSV, mantendo o foco nos dados principais.
+
+=========================================================

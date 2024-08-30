@@ -1,0 +1,29 @@
+=========================================================
+                  RELATÓRIO - ETAPA 5
+=========================================================
+
+DESCRIÇÃO:
+Nesta etapa, o objetivo foi contar quantos aplicativos no dataset 
+são classificados como 'Mature 17+'. Para isso, foi feito um filtro 
+no DataFrame para identificar e contar o número de aplicativos que 
+atendem a essa classificação.
+
+ESTRUTURA DO SCRIPT:
+
+1. FILTRAGEM DO DATAFRAME:
+    - O DataFrame foi filtrado para selecionar apenas as linhas onde 
+      a coluna 'Content Rating' é igual a 'Mature 17+'. Este filtro é 
+      essencial para focar apenas nos aplicativos que possuem a classificação 
+      desejada.
+
+2. CONTAGEM DE APLICATIVOS:
+    - A contagem de aplicativos classificados como 'Mature 17+' foi 
+      realizada utilizando o método `shape[0]`, que retorna o número 
+      de linhas no DataFrame filtrado. Esse valor representa o total 
+      de aplicativos com a classificação 'Mature 17+'.
+
+3. EXIBIÇÃO DO RESULTADO:
+    - O total de aplicativos classificados como 'Mature 17+' foi exibido 
+      na forma de uma mensagem, facilitando a compreensão do resultado.
+
+=========================================================

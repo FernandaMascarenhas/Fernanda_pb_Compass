@@ -1,0 +1,53 @@
+=========================================================
+                  RELATÓRIO - ETAPA 7
+=========================================================
+
+DESCRIÇÃO:
+Nesta etapa, foram realizados dois cálculos adicionais sobre o 
+dataset para fornecer insights mais detalhados. Os cálculos incluíram 
+identificar as 5 categorias com o maior número de aplicativos e 
+contar o número de aplicativos para cada faixa etária. Os resultados 
+foram apresentados em dois formatos: lista e valor.
+
+ESTRUTURA DOS CÁLCULOS:
+
+1. IDENTIFICAÇÃO DAS 5 CATEGORIAS COM O MAIOR NÚMERO DE APLICATIVOS:
+
+    - O número de aplicativos em cada categoria foi contado usando 
+      `value_counts()` na coluna 'Category'. 
+    - As 5 categorias com o maior número de aplicativos foram s
+      elecionadas usando `head(5)`.
+
+    FORMATO DE LISTA:
+    - O resultado foi exibido como uma lista das 5 categorias mais frequentes.
+    - Código: `top_5_categories.index.tolist()`
+
+    FORMATO DE VALORES INDIVIDUAIS:
+    - Para cada uma das 5 categorias principais, o número de aplicativos 
+      foi apresentado individualmente.
+    - Código:
+      ```
+      for category, count in top_5_categories.items():
+          print(f"Categoria: {category}   - Número de Apps: {count}")
+      ```
+
+2. CÁLCULO DO NÚMERO DE APLICATIVOS POR FAIXA ETÁRIA:
+
+    - O número de aplicativos para cada faixa etária foi contado usando 
+      `value_counts()` na coluna 'Content Rating'.
+    
+    FORMATO DE LISTA:
+    - O resultado foi exibido como uma lista das faixas etárias 
+      presentes no dataset.
+    - Código: `content_rating_count.index.tolist()`
+
+    FORMATO DE VALORES INDIVIDUAIS:
+    - Para cada faixa etária, o número de aplicativos foi apresentado 
+      individualmente.
+    - Código:
+      ```
+      for content_rating, count in content_rating_count.items():
+          print(f"Faixa Etária: {content_rating} - Número de Apps: {count}")
+      ```
+
+=========================================================

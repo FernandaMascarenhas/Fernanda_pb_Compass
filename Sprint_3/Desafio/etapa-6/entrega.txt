@@ -1,0 +1,30 @@
+=========================================================
+                  RELATÓRIO - ETAPA 6
+=========================================================
+
+DESCRIÇÃO:
+Nesta etapa, o objetivo foi identificar e exibir os 10 aplicativos 
+com o maior número de reviews no dataset, juntamente com o respectivo 
+número de reviews. A lista foi ordenada de forma decrescente para 
+destacar os aplicativos mais avaliados.
+
+ESTRUTURA DO CÓDIGO:
+
+1. CONVERSÃO DA COLUNA 'REVIEWS':
+    - A coluna 'Reviews' foi convertida para o tipo numérico usando 
+      `pd.to_numeric()`, com a opção de substituir erros por 
+      valores NaN. Esta conversão é necessária para que o número de 
+      reviews possa ser corretamente ordenado e analisado.
+
+2. SELEÇÃO E ORDENAÇÃO DOS TOP 10 APPS:
+    - O DataFrame foi filtrado para selecionar apenas as colunas 'App' 
+      e 'Reviews'.
+    - Os dados foram ordenados de forma decrescente com base na 
+      coluna 'Reviews' usando `sort_values()`, e os 10 aplicativos 
+      com o maior número de reviews foram selecionados com `head(10)`.
+
+3. EXIBIÇÃO DO RESULTADO:
+    - A lista dos 10 aplicativos com o maior número de reviews, 
+      incluindo o número de reviews, foi exibida para análise.
+
+=========================================================
