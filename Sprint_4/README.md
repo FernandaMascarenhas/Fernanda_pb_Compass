@@ -1,43 +1,96 @@
-
-# Instruções
-
-Neste arquivo você irá apresentar suas entregas da Sprint corrente. Observe que existem 4 diretórios no exemplo: **exercícios**, **certificados** e **evidências**.
-
- - O diretório **exercícios** corresponde ao local onde você irá adicionar o código-fonte das atividades de codificação da Sprint, quando houver.
- - O diretório **evidências** você pode utilizar para adicionar imagens demonstrando a execução/resultados de atividades, quando necessário.
- - O diretório **certificados** é o local onde você irá armazenar os certificados dos cursos solicitados durante a sprint. O nome de cada certificado de corresponder ao título do curso.
- - O diretório **desafio** é o local onde você irá armazenar a resolução do que se pede no desafio, todos recursos que você considerar importante deverá está dentro desse diretório.
-
-Utilize o arquivo README.md da Sprint para organizar todas as suas entregas. Faça referência aos arquivos de código-fonte. Evite colocar código diretamente no Markdown pois dificulta nossa avaliação.
-
+<div style="text-align: justify;">
 
 # Exercícios
 
+Foram desenvolvidos e aplicados conceitos de programação funcional através de 7 exercícios em Python. Esses exercícios estão organizados na pasta `exercicios`, onde cada script aborda um aspecto específico da programação funcional.
 
-1. ...
-[Resposta Ex1.](exercicios/ex1.txt)
+### Estrutura dos Exercícios
 
+- **estudantes.csv:** Um arquivo CSV utilizado em alguns dos exercícios para leitura e processamento de dados dos estudantes.
+- **ex1.py a ex7.py:** Cada um desses scripts representa um exercício que explora diferentes conceitos de programação funcional, como:
+  - Uso de funções lambda.
+  - Manipulação de listas e dicionários com map, filter, e reduce.
+  - Composição de funções e encadeamento de operações.
 
-2. ...
-[Resposta Ex2.](exercicios/ex2.txt)
+### Como Executar
 
+Para executar qualquer um dos exercícios, basta navegar até a pasta `exercicios` e rodar o script desejado com o Python:
 
+```bash
+python exN.py
+```
 
+Substitua `N` pelo número do exercício que deseja executar (1 a 7).
 
-# Evidências
+Esses exercícios são fundamentais para o desenvolvimento de habilidades em programação funcional, complementando o conhecimento adquirido durante a sprint.
 
+## Evidências
 
-Ao executar o código do exercício ... observei que ... conforme podemos ver na imagem a seguir:
+Durante o desenvolvimento do desafio de Docker, foram geradas várias evidências para documentar o progresso e os resultados obtidos em cada etapa. Abaixo estão as evidências correspondentes a cada uma das etapas do projeto:
 
+### Etapa 1: Construção de uma Imagem Docker
 
-![Evidencia 1](evidencias/sample.webp)
+- **Erro na Construção da Imagem**
 
+  Durante a construção inicial da imagem Docker, foi encontrado o seguinte erro, relacionado à falta de um argumento obrigatório no comando `docker buildx build`.
 
+  ![Erro na Construção da Imagem](evidencias/1_build_erro.png)
 
-# Certificados
+- **Construção Bem-Sucedida**
 
+  Após a correção do comando, a imagem Docker foi construída com sucesso, conforme mostrado na captura abaixo:
 
-- Certificado do Curso ABC
-![Curso ABC](certificados/sample.png)
+  ![Construção Bem-Sucedida](evidencias/1_build_ok.png)
 
+- **Execução do Script `carguru.py`**
 
+  Após a construção da imagem, o script `carguru.py` foi executado dentro do container. Abaixo está a saída gerada pelo comando `sudo docker run carguru-image`:
+
+  ![Execução do Script](evidencias/1_executando.png)
+
+- **Containers Terminados**
+
+  A captura de tela abaixo mostra a lista de containers, incluindo aqueles que já foram executados e estão parados, utilizando o comando `docker ps -a`:
+
+  ![Containers Terminados](evidencias/1_conteiners_terminados.png)
+
+- **Verificação dos Arquivos no Container**
+
+  Foi verificado que os arquivos estavam presentes e acessíveis dentro do container, e o script `carguru.py` foi executado corretamente, conforme mostrado abaixo:
+
+  ![Verificação dos Arquivos no Container](evidencias/1_verif_app.png)
+
+### Etapa 2: Reutilização de Containers Docker
+
+- **Reinicialização do Container Parado**
+
+  O container foi reiniciado utilizando o comando `docker start`, e seu status foi verificado com o comando `docker ps`, como mostrado na captura de tela abaixo:
+
+  ![Reinicialização do Container Parado](evidencias/2_start.png)
+
+- **Visualização dos Logs**
+
+  Os logs do container foram visualizados para confirmar sua execução correta:
+
+  ![Visualização dos Logs](evidencias/2_log.png)
+
+### Etapa 3: Execução de um Container Interativo
+
+- **Execução do Script Interativo**
+
+  O script Python foi executado interativamente dentro do container, gerando hashes SHA-1 a partir das entradas fornecidas. A captura de tela abaixo mostra o processo:
+
+  ![Execução do Script Interativo](evidencias/3_execução.png)
+
+- **Containers Parados Após a Execução**
+
+  Após a execução interativa, a lista de containers parados foi visualizada, confirmando que o container foi finalizado corretamente:
+
+  ![Containers Parados](evidencias/3_status_terminado.png)
+
+### Exercícios de Programação Funcional
+
+As evidências geradas durante a execução dos exercícios de programação funcional também foram registradas:
+
+- **[ex_1.png a ex_7.png](evidencias/exercicios/):** Capturas de tela das saídas geradas por cada um dos 7 exercícios desenvolvidos para aplicar conceitos de programação funcional em Python. Essas imagens mostram os resultados esperados e confirmam o funcionamento correto de cada exercício.
+</div>

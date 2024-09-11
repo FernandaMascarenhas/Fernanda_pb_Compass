@@ -42,7 +42,48 @@ Para essa etapa:
 
 Os comandos utilizados para construir e executar o container interativo, juntamente com o código do script Python, estão documentados no **[Relatório da Etapa 3](etapa-3/entrega.md)**.
 
----
+Aqui está a adição de como rodar os arquivos no seu README:
+
+## Como executar?
+
+Para executar os scripts Python utilizando Docker, siga as instruções abaixo para cada etapa do projeto.
+
+### Etapa 1: Construção de uma Imagem Docker
+
+1. Navegue até o diretório que contém o Dockerfile.
+2. Construa a imagem Docker utilizando o comando:
+   ```bash
+   docker build -t nome-da-imagem .
+   ```
+3. Execute o container a partir da imagem criada:
+   ```bash
+   docker run nome-da-imagem
+   ```
+
+### Etapa 2: Reutilização de Containers Docker
+
+1. Liste os containers existentes (incluindo os parados):
+   ```bash
+   docker ps -a
+   ```
+2. Reinicie um container parado utilizando o comando:
+   ```bash
+   docker start id-do-container
+   ```
+
+### Etapa 3: Execução de um Container Interativo
+
+1. Navegue até o diretório que contém o Dockerfile da Etapa 3.
+2. Construa a imagem Docker:
+   ```bash
+   docker build -t mascarar-dados .
+   ```
+3. Execute o container de maneira interativa:
+   ```bash
+   docker run -it mascarar-dados
+   ```
+
+Agora, você poderá rodar os scripts conforme descrito nas respectivas etapas.
 
 ## Desafios Encontrados
 
