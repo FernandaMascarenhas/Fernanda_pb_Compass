@@ -177,7 +177,7 @@ Certificado obtido pelo curso de Data & Analytics com AWS, por concluir a trilha
 ## AWS Partner: Cloud Economics
 Certificado obtido na plataforma AWS SkillBuilder, abrangendo os aspectos econômicos da nuvem. Parceiros da AWS: Aspectos econômicos da nuvem (Portugues) | AWS Partner: Cloud Economics (Portuguese)
 
-[Acesse o certificado](certificados/Data&Analytics-PB-AWS-Novo-3-10.pdf)
+[Acesse o certificado](certificados/Aspectos_economicos_da_nuvem.pdf)
 
 
 

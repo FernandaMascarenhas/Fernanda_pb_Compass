@@ -93,4 +93,37 @@ Durante o desenvolvimento do desafio de Docker, foram geradas várias evidência
 As evidências geradas durante a execução dos exercícios de programação funcional também foram registradas:
 
 - **[ex_1.png a ex_7.png](evidencias/exercicios/):** Capturas de tela das saídas geradas por cada um dos 7 exercícios desenvolvidos para aplicar conceitos de programação funcional em Python. Essas imagens mostram os resultados esperados e confirmam o funcionamento correto de cada exercício.
+
+# Certificados
+
+## Python 3 - Curso Completo do Básico ao Avançado
+
+Certificado obtido na plataforma Udemy, abrangendo conceitos básicos a avançados em Python.
+
+![Python 3 - Curso Completo do Básico ao Avançado](certificados/Python3-Curso_Completo_do_Basico_ao_Avancado.jpg)
+
+## Estatística Descritiva com Python
+
+Certificado obtido na plataforma Udemy, com o curso de Estatística Descritiva, com foco em suas aplicações na área de Data Science e Inteligência Artificial, utilizando a linguagem de programação Python para testar e aplicar conceitos estatísticos de forma prática e acessível.
+
+![Estatística Descritiva com Python](certificados/Estatistica_Descritiva_com_Python.jpg)
+
+## Data & Analytics com AWS
+
+Certificado obtido pelo curso de Data & Analytics com AWS, por concluir a trilha e desafio da Sprint 4.
+
+![Data & Analytics com AWS - Sprint 4](certificados/Data&Analytics-PB-AWS-Novo-4-10.jpg)
+
+## AWS Partner: Credenciamento (Técnico) 
+
+Certificado obtido na plataforma AWS SkillBuilder, abrangendo conhecimento técnico fundamental no console sobre computação em nuvem da AWS, infraestrutura global, serviços, soluções e segurança. O curso ensina os parceiros a projetar uma solução arquitetônica básica usando serviços da AWS de computação, armazenamento, redes, banco de dados, segurança e automação de infraestrutura.
+
+[Acesse o certificado](certificados/AWS_Partner-Credenciamento_(Técnico).pdf)
+
+## AWS Technical Essentials/Fundamentos Técnicos da AWS (Português)
+
+Certificado obtido na plataforma AWS SkillBuilder, apresenta as soluções comuns e os produtos essenciais da AWS. O curso abrange os conceitos fundamentais da AWS relacionados a computação, banco de dados, armazenamento, rede, monitoramento e segurança.
+
+[Acesse o certificado](certificados/Fundamentos_Técnicos_da_AWS.pdf)
+
 </div>
