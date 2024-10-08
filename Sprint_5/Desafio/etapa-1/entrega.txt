@@ -1,0 +1,96 @@
+Obter a média de anos de existência e a quantidade total de programas 
+por área de conhecimento e região, considerando apenas programas ativos 
+que foram iniciados após o ano de 2010 e que pertençam a instituições 
+públicas. Além disso, o código filtra apenas programas da modalidade 
+presencial ou aqueles cujas siglas das instituições comecem com a 
+letra "U". Ele também classifica os programas como "Novos" ou "Antigos", 
+e calcula o tempo de existência em anos desde o início de cada programa.
+
+### Consulta SQL no Código:
+
+```sql
+SELECT 
+    AVG(CAST(2024 - CAST(s."AN_INICIO_PROGRAMA" AS INT) AS FLOAT)) AS avg_years_existence,
+    COUNT(s."CD_PROGRAMA_IES") AS total_programs,
+    s."NM_AREA_CONHECIMENTO" AS area_of_knowledge,
+    s."NM_REGIAO" AS region,
+    CASE 
+        WHEN CAST(s."AN_INICIO_PROGRAMA" AS INT) > 2015 THEN 'Novo'
+        ELSE 'Antigo'
+    END AS program_age,
+    YEAR(CURRENT_DATE) - CAST(s."AN_INICIO_PROGRAMA" AS INT) AS years_since_start
+FROM S3Object s
+WHERE 
+    CAST(s."AN_INICIO_PROGRAMA" AS INT) > 2010
+    AND s."DS_SITUACAO_PROGRAMA" = 'Ativo'
+    AND (
+        s."NM_MODALIDADE_PROGRAMA" = 'Presencial'
+        OR s."SG_ENTIDADE_ENSINO" LIKE 'U%'
+    )
+    AND s."DS_DEPENDENCIA_ADMINISTRATIVA" = 'Pública'
+GROUP BY 
+    s."NM_AREA_CONHECIMENTO", 
+    s."NM_REGIAO",
+    program_age
+```
+
+### Explicação da Consulta
+
+A consulta SQL faz o seguinte:
+
+1. **Calcula a média do tempo de existência dos programas de pós-graduação (anos)**:
+   - Usa a função de agregação `AVG()` para calcular a média de anos de existência dos programas, subtraindo o ano de início do programa (convertido de string para inteiro) de 2024.
+   
+2. **Conta o número total de programas**:
+   - Usa a função de agregação `COUNT()` para contar o total de programas registrados no dataset.
+
+3. **Seleciona a área de conhecimento e a região**:
+   - Extrai os campos de área de conhecimento (`"NM_AREA_CONHECIMENTO"`) e região (`"NM_REGIAO"`), agrupando os dados por esses valores.
+
+4. **Classifica os programas como "Novo" ou "Antigo"**:
+   - Usa uma função condicional `CASE WHEN` para classificar os programas que começaram após 2015 como "Novo" e os anteriores como "Antigo".
+
+5. **Calcula quantos anos o programa está em atividade**:
+   - Usa a função de data `YEAR(CURRENT_DATE)` para subtrair o ano de início do programa, retornando o número de anos desde o início do programa.
+
+6. **Aplica condições de filtro usando operadores lógicos**:
+   - Filtra os programas que começaram após 2010 (`CAST(s."AN_INICIO_PROGRAMA" AS INT) > 2010`).
+   - Filtra apenas programas ativos (`s."DS_SITUACAO_PROGRAMA" = 'Ativo'`).
+   - Usa uma combinação de `AND` e `OR` para filtrar programas presenciais ou que a entidade de ensino comece com 'U' (`s."SG_ENTIDADE_ENSINO" LIKE 'U%'`).
+   - Filtra por programas de entidades públicas (`s."DS_DEPENDENCIA_ADMINISTRATIVA" = 'Pública'`).
+
+### Como o Código Atende a Todos os Requisitos do Desafio:
+
+1. **Cláusula com dois operadores lógicos**:
+   - **Atendido**: No `WHERE`, a consulta combina operadores lógicos `AND` e `OR` para filtrar por:
+     - Programas que começaram após 2010 (`AND`).
+     - Programas presenciais ou que o nome da instituição comece com "U" (`OR`).
+
+2. **Duas funções de agregação**:
+   - **Atendido**:
+     - A função `AVG()` calcula a média dos anos de existência dos programas.
+     - A função `COUNT()` conta o número total de programas.
+
+3. **Função condicional**:
+   - **Atendido**: A função `CASE WHEN` classifica os programas como "Novo" ou "Antigo" com base no ano de início do programa.
+
+4. **Função de conversão**:
+   - **Atendido**: A função `CAST()` é utilizada várias vezes para converter strings em inteiros e inteiros em floats, por exemplo, ao converter o ano de início do programa (`CAST(s."AN_INICIO_PROGRAMA" AS INT)`).
+
+5. **Função de data**:
+   - **Atendido**: A função `YEAR(CURRENT_DATE)` calcula o ano atual e é usada para calcular quantos anos o programa está ativo.
+
+6. **Função de string**:
+   - **Atendido**: A função `LIKE` é utilizada para verificar se o nome da entidade começa com a letra 'U' (`s."SG_ENTIDADE_ENSINO" LIKE 'U%'`).
+
+### Conclusão
+
+A consulta SQL no código atende **todos os requisitos do desafio**. Ela:
+- Usa operadores lógicos (`AND`, `OR`) para filtrar os dados.
+- Aplica duas funções de agregação (`AVG()`, `COUNT()`).
+- Utiliza uma função condicional (`CASE WHEN`).
+- Converte tipos de dados (`CAST()`).
+- Faz uso de uma função de data (`YEAR(CURRENT_DATE)`).
+- Inclui uma função de string (`LIKE`).
+
+Quando executado, o código processará os dados diretamente no S3 e retornará os resultados de forma eficiente, extraindo as informações solicitadas. 
