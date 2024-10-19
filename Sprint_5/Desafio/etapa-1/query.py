@@ -51,7 +51,7 @@ def run_s3_select(bucket_name, file_key):
             print(f"Processed {stats['BytesProcessed']} bytes")
 
 # Nome do bucket e do arquivo no S3
-bucket_name = 'nome-do-seu-bucket'
+bucket_name = 'pos-grad-sprint5'
 file_key = 'pos-graduacao.csv'
 
 # Executando a função

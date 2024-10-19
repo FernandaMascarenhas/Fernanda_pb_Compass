@@ -1,0 +1,54 @@
+=========================================================
+                  RELATÓRIO - ETAPA 3
+=========================================================
+
+DESCRIÇÃO DAS MODIFICAÇÕES:
+
+Na Etapa 3, o objetivo foi dar continuidade à manipulação dos dados, aplicando 
+funções de agregação ao DataFrame filtrado anteriormente. A modificação do código 
+incluiu a adição de uma nova função que realiza operações de agregação, além de 
+ajustes na estrutura para exportar o resultado final.
+
+---
+
+MODIFICAÇÕES REALIZADAS NO CÓDIGO:
+
+1. Função de Agregação: Média de Anos de Existência e Quantidade Total de Programas:
+   Uma nova função foi implementada para realizar agregações nos dados filtrados. Essa função calcula:
+   
+   - A média de anos de existência dos programas de pós-graduação, definida pela diferença 
+      entre o ano de referência (AN_BASE) e o ano de início do programa (AN_INICIO_PROGRAMA).
+   - A quantidade total de programas por área de conhecimento e por região.
+
+   Os dados foram agrupados por área de conhecimento e região, utilizando o método `groupby()` 
+do pandas, e as funções de agregação foram aplicadas através do método `agg()`.
+
+2. Ajuste no DataFrame: Cálculo dos Anos de Existência:
+   Para calcular a média de anos de existência dos programas, foi necessário criar uma 
+   nova coluna chamada ANOS_EXISTENCIA no DataFrame, que armazena a diferença entre os 
+   anos de referência e o início do programa.
+
+3. Exportação dos Resultados:
+   Após a aplicação das funções de agregação, o resultado foi exportado para um arquivo 
+   CSV chamado programas_agrupados.csv. Esse arquivo contém o agrupamento por área de 
+   conhecimento e região, junto com as duas métricas calculadas:
+   
+   - A média de anos de existência dos programas;
+   - O total de programas.
+
+4. Filtragem e Exportação Prévia:
+   Como etapa intermediária, os dados foram filtrados com os critérios definidos anteriormente 
+   (programas ativos, iniciados após 2010, modalidade ACADÊMICO ou instituições com sigla 
+   começando com "U"). Esses dados foram exportados para o arquivo programas_filtrados.csv.
+
+---
+
+PRÓXIMAS ETAPAS:
+Na próxima etapa, outras funções de manipulação serão implementadas, incluindo:
+   - Função condicional;
+   - Funções de conversão, manipulação de datas e strings.
+
+A resolução seguirá esse fluxo gradual para garantir que todas as funcionalidades 
+solicitadas sejam implementadas de forma eficiente e clara.
+
+=========================================================

@@ -1,0 +1,46 @@
+### Análise do Gênero Romance e Drama: Relação entre Duração e Qualidade dos Títulos
+
+#### Introdução
+
+A indústria do entretenimento é marcada pela diversidade de títulos em diferentes gêneros, sendo o Romance e o Drama dois dos mais populares entre o público. Nesta análise, buscaremos explorar a relação entre a duração dos filmes e séries nesses gêneros e a sua qualidade, medida através de avaliações e número de votos. Para isso, utilizaremos dados provenientes de arquivos CSV, que contêm informações relevantes sobre os títulos, além de consultar a API do TMDB para complementar e atualizar essas informações.
+
+#### Objetivos da Análise
+
+A proposta é responder a quatro perguntas centrais que guiarão nossa investigação:
+
+1. **Filmes/séries de maior duração tendem a receber notas mais altas?**  
+   Esta questão visa identificar se há uma correlação entre a duração dos títulos e suas avaliações. Para isso, calcularemos a média das notas de filmes e séries de diferentes durações e analisaremos se os mais longos tendem a ser avaliados de maneira mais positiva.
+
+2. **Há uma duração ideal para filmes de Romance e Drama, com base na nota média e no número de votos?**  
+   Buscaremos entender se existe uma duração específica que resulta em melhores avaliações, considerando também o volume de votos recebidos, que pode indicar a popularidade do título.
+
+3. **Qual é o tempo médio de duração dos filmes e séries que receberam as melhores avaliações?**  
+   Esta análise focará em determinar a duração média dos títulos com notas superiores a um certo valor, como 8, para identificar se esses filmes e séries apresentam características comuns em relação à duração.
+
+4. **Os títulos com maiores tempos de duração também são os mais populares, conforme o número de votos?**  
+   Investigaremos se a duração está relacionada ao número de votos recebidos, o que poderia indicar uma maior aceitação ou reconhecimento por parte do público.
+
+#### Metodologia
+
+Para realizar esta análise, utilizaremos os seguintes dados:
+
+- **Arquivo CSV**: O conjunto de dados inicial será lido a partir de um arquivo CSV que contém informações sobre filmes e séries, como duração, nota média, número de votos e gênero. Faremos uma filtragem para focar apenas nos gêneros Romance e Drama.
+
+- **API do TMDB**: Para complementar os dados do CSV, utilizaremos a API do TMDB para obter informações adicionais e atualizadas, como a duração, nota média e número de votos dos títulos. Isso garantirá que nossa análise esteja baseada em dados completos e precisos.
+
+#### Fluxo de Trabalho
+
+1. **Ingestão dos Dados**: Ler e filtrar os dados do arquivo CSV para extrair títulos dos gêneros Romance e Drama, coletando as colunas relevantes, como duração, nota média e número de votos.
+
+2. **Processamento e Análise**: 
+   - Calcular a correlação entre duração e nota média.
+   - Determinar a duração média dos títulos com as melhores avaliações.
+   - Analisar a relação entre duração e número de votos.
+
+3. **Complementação com API**: Utilizar a API do TMDB para obter informações que possam estar faltando no CSV, como dados atualizados sobre duração e avaliação, garantindo a robustez da análise.
+
+4. **Conclusões**: Com base nos resultados obtidos, responderemos às perguntas formuladas e discutiremos as implicações dos achados, oferecendo insights sobre como a duração pode influenciar a percepção de qualidade em filmes e séries de Romance e Drama.
+
+#### Considerações Finais
+
+Esta análise não apenas contribuirá para uma compreensão mais profunda do consumo de conteúdo nos gêneros Romance e Drama, mas também poderá servir como base para futuras investigações sobre tendências no entretenimento. Com a metodologia proposta, esperamos trazer à luz padrões que possam ser úteis tanto para criadores de conteúdo quanto para o público em geral.

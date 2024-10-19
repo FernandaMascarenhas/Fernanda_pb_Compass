@@ -1,0 +1,55 @@
+=========================================================
+                  RELATÓRIO - ETAPA 2
+=========================================================
+
+DESCRIÇÃO DA MUDANÇA NO DESAFIO:
+A partir da Etapa 2, o desafio foi modificado para se concentrar na manipulação 
+de arquivos diretamente no AWS S3, utilizando a biblioteca boto3 em Python. A nova 
+proposta exige que os dados sejam carregados para um bucket no S3 e manipulados 
+utilizando pandas para realizar operações de filtragem, agregação, e outras transformações. 
+
+Diferente da primeira etapa, onde o foco estava em realizar consultas com o S3 Select, 
+a partir desta etapa o processo será feito utilizando scripts Python e boto3, e a resolução 
+será feita gradualmente.
+
+---
+
+O QUE FOI REALIZADO:
+
+1. Seleção do Arquivo:
+   O arquivo escolhido para o desafio foi o pos-graduacao.csv, obtido do portal de dados 
+   públicos do governo brasileiro. Esse arquivo contém informações detalhadas sobre programas 
+   de pós-graduação em várias instituições e regiões do Brasil.
+
+2. Carregamento do Arquivo para o S3:
+   Foi desenvolvido um script Python para carregar o arquivo pos-graduacao.csv para um 
+   bucket S3 nomeado como pos-grad-sprint5. Utilizando a biblioteca boto3, o arquivo foi 
+   enviado para o bucket com sucesso. 
+
+   A função responsável por essa tarefa inicializou uma sessão boto3, especificou o nome 
+   do arquivo local e do bucket, e realizou o upload, garantindo que o arquivo estivesse 
+   pronto para ser acessado diretamente do S3.
+
+3. Leitura do Arquivo do S3:
+   Um segundo script foi criado para acessar o arquivo CSV diretamente no S3. A função 
+   utilizada baixou o arquivo do bucket e, em seguida, carregou o conteúdo no formato 
+   de um DataFrame do pandas, permitindo a manipulação dos dados.
+
+4. Filtragem dos Dados com Operadores Lógicos:
+   Após carregar o arquivo para o DataFrame, foi aplicada uma filtragem nos dados 
+   utilizando dois operadores lógicos. O filtro selecionou:
+   - Programas iniciados após o ano de 2010;
+   - Programas que estão em funcionamento (status ativo);
+   - Programas que pertencem à modalidade ACADÊMICO ou que sejam de instituições cuja 
+      sigla comece com a letra "U".
+
+   A filtragem foi realizada usando condições combinadas com operadores lógicos do pandas. 
+   O resultado foi um DataFrame contendo apenas os programas que atendem a esses critérios.
+
+PRÓXIMAS ETAPAS:
+As próximas partes do desafio incluirão a implementação de funções de agregação, condicionais, 
+manipulação de datas, conversões e tratamento de strings, conforme solicitado no desafio. A 
+resolução seguirá por partes, sempre utilizando o DataFrame já carregado e filtrado, garantindo 
+uma abordagem modular e organizada.
+
+=========================================================

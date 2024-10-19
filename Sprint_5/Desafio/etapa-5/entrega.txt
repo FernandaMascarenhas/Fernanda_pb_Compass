@@ -1,0 +1,69 @@
+=========================================================
+                  RELATÓRIO - ETAPA 5
+=========================================================
+
+DESCRIÇÃO DAS MODIFICAÇÕES:
+
+Na Etapa 5, o código foi aprimorado com a adição de novas funções para conversão de 
+datas e cálculo do tempo em que os programas estão na modalidade acadêmica. Além disso, 
+houve a continuação da filtragem e agregação dos dados, com a aplicação de operadores 
+lógicos e a criação de uma nova coluna condicional.
+
+---
+
+MODIFICAÇÕES REALIZADAS NO CÓDIGO:
+
+1. Função de Conversão de Data:
+   Uma nova função chamada converter_data foi implementada para converter a coluna 
+   DT_SITUACAO_PROGRAMA em um formato de data legível, utilizando a função pd.to_datetime 
+   do Pandas. A função lida com erros de formatação ao tentar converter as datas.
+
+   - A coluna DT_SITUACAO_PROGRAMA foi convertida para o formato datetime usando um 
+      formato padrão de datas e tratando possíveis erros na conversão.
+   
+2. Cálculo do Tempo em Modalidade:
+   Foi criada a função calcular_tempo_modalidade para calcular quantos anos se passaram 
+   desde a última situação do programa. A função subtrai a data de DT_SITUACAO_PROGRAMA 
+   da data atual e armazena o resultado em uma nova coluna chamada TEMPO_MODALIDADE_ANOS.
+
+   - A diferença é calculada em dias e depois convertida em anos, utilizando a divisão 
+      por 365.
+
+3. Aplicação de Filtros e Condicionais:
+   As operações de filtragem e a função condicional da Etapa 4 foram mantidas e ajustadas.
+   A função filtrar_programas continua sendo aplicada para selecionar apenas os programas 
+   iniciados após 2010, que estão "EM FUNCIONAMENTO", e que são de modalidade acadêmica ou 
+   cuja sigla da instituição começa com "U".
+
+   - A função adicionar_condicional também foi mantida, criando uma coluna chamada 
+      INSTITUICAO que indica se a sigla da instituição começa com "U" ou não.
+
+4. Agregação:
+   A função de agregação foi mantida para calcular a média de anos de existência e a 
+   quantidade total de programas por área de conhecimento e por região. A função agregar_dados 
+   continua somando esses valores após a aplicação dos filtros.
+
+---
+
+VISUALIZAÇÃO E VERIFICAÇÃO DOS DADOS:
+
+A tabela resultante após a aplicação dos filtros e agregações foi visualizada, contendo as 
+colunas relacionadas ao nome da área de conhecimento, região, média de anos de existência e 
+quantidade de programas. 
+
+O código exibe os primeiros registros com a seguinte visualização:
+
+NM_AREA_CONHECIMENTO  |  NM_REGIAO  |  MEDIA_ANOS_EXISTENCIA  |  TOTAL_PROGRAMAS
+--------------------------------------------------------------------------------
+Ciências Exatas        |  Sudeste    |  12.5                   |  45
+Ciências Humanas       |  Nordeste   |  10.3                   |  30
+
+---
+
+PRÓXIMAS ETAPAS:
+
+Na próxima etapa, o objetivo será expandir o cálculo do tempo de modalidade para outras 
+situações do programa e melhorar o tratamento de dados ausentes nas colunas de datas. 
+Além disso, planeja-se realizar uma análise mais detalhada por modalidade e instituição.
+
+=========================================================

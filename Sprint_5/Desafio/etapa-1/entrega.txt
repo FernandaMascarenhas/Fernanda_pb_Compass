@@ -1,96 +1,72 @@
-Obter a média de anos de existência e a quantidade total de programas 
-por área de conhecimento e região, considerando apenas programas ativos 
-que foram iniciados após o ano de 2010 e que pertençam a instituições 
-públicas. Além disso, o código filtra apenas programas da modalidade 
-presencial ou aqueles cujas siglas das instituições comecem com a 
-letra "U". Ele também classifica os programas como "Novos" ou "Antigos", 
-e calcula o tempo de existência em anos desde o início de cada programa.
+=========================================================
+                  RELATÓRIO - ETAPA 1
+=========================================================
 
-### Consulta SQL no Código:
+DESCRIÇÃO:
+O desafio consiste em utilizar a funcionalidade do AWS S3 Select, 
+que permite realizar consultas SQL diretamente em arquivos armazenados 
+no Amazon S3, como CSV ou JSON. A proposta é demonstrar como o S3 Select 
+pode facilitar a filtragem e agregação de dados sem a necessidade de 
+baixar o arquivo completo para processamento local. Neste desafio, foi 
+escolhido o arquivo pos-graduacao.csv, contendo dados sobre programas de 
+pós-graduação no Brasil.
 
-```sql
-SELECT 
-    AVG(CAST(2024 - CAST(s."AN_INICIO_PROGRAMA" AS INT) AS FLOAT)) AS avg_years_existence,
-    COUNT(s."CD_PROGRAMA_IES") AS total_programs,
-    s."NM_AREA_CONHECIMENTO" AS area_of_knowledge,
-    s."NM_REGIAO" AS region,
-    CASE 
-        WHEN CAST(s."AN_INICIO_PROGRAMA" AS INT) > 2015 THEN 'Novo'
-        ELSE 'Antigo'
-    END AS program_age,
-    YEAR(CURRENT_DATE) - CAST(s."AN_INICIO_PROGRAMA" AS INT) AS years_since_start
-FROM S3Object s
-WHERE 
-    CAST(s."AN_INICIO_PROGRAMA" AS INT) > 2010
-    AND s."DS_SITUACAO_PROGRAMA" = 'Ativo'
-    AND (
-        s."NM_MODALIDADE_PROGRAMA" = 'Presencial'
-        OR s."SG_ENTIDADE_ENSINO" LIKE 'U%'
-    )
-    AND s."DS_DEPENDENCIA_ADMINISTRATIVA" = 'Pública'
-GROUP BY 
-    s."NM_AREA_CONHECIMENTO", 
-    s."NM_REGIAO",
-    program_age
-```
+PASSOS EXECUTADOS:
 
-### Explicação da Consulta
+1. Seleção do Arquivo:
+   Foi escolhido o arquivo pos-graduacao.csv, disponível no portal de dados 
+   públicos do governo brasileiro. Este arquivo contém informações detalhadas 
+   sobre programas de pós-graduação, como localização, instituição de ensino, 
+   e ano de início dos programas.
 
-A consulta SQL faz o seguinte:
+2. Análise Local dos Dados:
+   Antes de prosseguir com o desafio, o arquivo foi analisado localmente para 
+   entender a estrutura dos dados e quais colunas poderiam ser exploradas para 
+   gerar insights úteis utilizando consultas SQL no S3 Select.
 
-1. **Calcula a média do tempo de existência dos programas de pós-graduação (anos)**:
-   - Usa a função de agregação `AVG()` para calcular a média de anos de existência dos programas, subtraindo o ano de início do programa (convertido de string para inteiro) de 2024.
-   
-2. **Conta o número total de programas**:
-   - Usa a função de agregação `COUNT()` para contar o total de programas registrados no dataset.
+3. Upload para o Bucket S3:
+   O arquivo pos-graduacao.csv foi carregado em um bucket S3 criado exclusivamente 
+   para esse desafio, chamado pos-grad-sprint5.
 
-3. **Seleciona a área de conhecimento e a região**:
-   - Extrai os campos de área de conhecimento (`"NM_AREA_CONHECIMENTO"`) e região (`"NM_REGIAO"`), agrupando os dados por esses valores.
+4. Desenvolvimento da Consulta:
+   A consulta foi projetada para processar os dados de um CSV contendo informações 
+   sobre programas de pós-graduação, filtrando apenas os programas em funcionamento, 
+   iniciados  após 2010, de instituições cuja sigla começa com "U" ou que sejam da 
+   modalidade "ACADÊMICO". A consulta realiza agregações para calcular a média de 
+   anos de    existência dos programas e a quantidade total de programas por área de 
+   conhecimento e região.
 
-4. **Classifica os programas como "Novo" ou "Antigo"**:
-   - Usa uma função condicional `CASE WHEN` para classificar os programas que começaram após 2015 como "Novo" e os anteriores como "Antigo".
+EXPLICAÇÃO DO CÓDIGO:
 
-5. **Calcula quantos anos o programa está em atividade**:
-   - Usa a função de data `YEAR(CURRENT_DATE)` para subtrair o ano de início do programa, retornando o número de anos desde o início do programa.
+1. Cliente S3:
+   Utilizou-se a biblioteca Boto3 para inicializar o cliente S3 e interagir com os serviços da AWS.
 
-6. **Aplica condições de filtro usando operadores lógicos**:
-   - Filtra os programas que começaram após 2010 (`CAST(s."AN_INICIO_PROGRAMA" AS INT) > 2010`).
-   - Filtra apenas programas ativos (`s."DS_SITUACAO_PROGRAMA" = 'Ativo'`).
-   - Usa uma combinação de `AND` e `OR` para filtrar programas presenciais ou que a entidade de ensino comece com 'U' (`s."SG_ENTIDADE_ENSINO" LIKE 'U%'`).
-   - Filtra por programas de entidades públicas (`s."DS_DEPENDENCIA_ADMINISTRATIVA" = 'Pública'`).
+2. Consulta SQL:
+   A consulta SQL enviada ao S3 Select realiza as seguintes operações:
+   - Filtragem de Dados: Seleciona os programas que começaram após 2010, estão 
+      ativos, pertencem à modalidade "Presencial" ou cuja sigla da instituição 
+      começa com 'U', e são de instituições públicas.
+   - Funções de Agregação: Calcula a média de anos de existência dos programas e 
+      o total de programas agrupados por área de conhecimento e região.
+   - Função Condicional: Classifica os programas como 'Novo' ou 'Antigo' com base no ano de início.
+   - Função de Data: Calcula a quantidade de anos desde o início do programa com base na data atual.
+   - Conversão: O campo AN_INICIO_PROGRAMA é convertido de string para inteiro para possibilitar os cálculos.
 
-### Como o Código Atende a Todos os Requisitos do Desafio:
+REQUISITOS ATENDIDOS:
 
-1. **Cláusula com dois operadores lógicos**:
-   - **Atendido**: No `WHERE`, a consulta combina operadores lógicos `AND` e `OR` para filtrar por:
-     - Programas que começaram após 2010 (`AND`).
-     - Programas presenciais ou que o nome da instituição comece com "U" (`OR`).
+- Operadores Lógicos: Utilizou-se `AND` e `OR` para filtrar os dados de forma apropriada.
+- Funções de Agregação: Foram utilizadas as funções `AVG` (média) e `COUNT` (contagem) 
+   para calcular estatísticas dos programas.
+- Função Condicional: A função `CASE` foi utilizada para classificar os programas como 
+   'Novo' ou 'Antigo' conforme o ano de início.
+- Função de Conversão: A função `CAST` foi utilizada para converter o campo de ano de 
+   início de string para inteiro.
+- Função de Data: A função `YEAR` foi usada para calcular os anos desde o início do programa.
 
-2. **Duas funções de agregação**:
-   - **Atendido**:
-     - A função `AVG()` calcula a média dos anos de existência dos programas.
-     - A função `COUNT()` conta o número total de programas.
+CONCLUSÃO:
+O código atende aos requisitos do desafio AWS S3 Select, utilizando uma consulta SQL complexa 
+para filtrar e agregar dados diretamente no S3. Com isso, foi possível processar grandes volumes 
+de dados sem transferências desnecessárias, utilizando operadores lógicos, funções de agregação, 
+condicionais e de data, facilitando a análise dos programas de pós-graduação no Brasil.
 
-3. **Função condicional**:
-   - **Atendido**: A função `CASE WHEN` classifica os programas como "Novo" ou "Antigo" com base no ano de início do programa.
-
-4. **Função de conversão**:
-   - **Atendido**: A função `CAST()` é utilizada várias vezes para converter strings em inteiros e inteiros em floats, por exemplo, ao converter o ano de início do programa (`CAST(s."AN_INICIO_PROGRAMA" AS INT)`).
-
-5. **Função de data**:
-   - **Atendido**: A função `YEAR(CURRENT_DATE)` calcula o ano atual e é usada para calcular quantos anos o programa está ativo.
-
-6. **Função de string**:
-   - **Atendido**: A função `LIKE` é utilizada para verificar se o nome da entidade começa com a letra 'U' (`s."SG_ENTIDADE_ENSINO" LIKE 'U%'`).
-
-### Conclusão
-
-A consulta SQL no código atende **todos os requisitos do desafio**. Ela:
-- Usa operadores lógicos (`AND`, `OR`) para filtrar os dados.
-- Aplica duas funções de agregação (`AVG()`, `COUNT()`).
-- Utiliza uma função condicional (`CASE WHEN`).
-- Converte tipos de dados (`CAST()`).
-- Faz uso de uma função de data (`YEAR(CURRENT_DATE)`).
-- Inclui uma função de string (`LIKE`).
-
-Quando executado, o código processará os dados diretamente no S3 e retornará os resultados de forma eficiente, extraindo as informações solicitadas. 
+=========================================================

@@ -1,0 +1,99 @@
+=========================================================
+                  RELATÓRIO - ETAPA 6
+=========================================================
+
+DESCRIÇÃO DAS MODIFICAÇÕES:
+
+Na Etapa 6, foram concluídas todas as etapas do desafio, que envolvia a manipulação 
+de um arquivo CSV armazenado no S3, aplicação de filtros, agregações, funções 
+condicionais, conversões e manipulação de datas e strings. O resultado final foi 
+a geração de dois arquivos CSV: um contendo os dados filtrados e outro com os dados 
+agregados, que foram enviados de volta ao S3.
+
+---
+
+COMO CADA PARTE DO DESAFIO FOI ATENDIDA:
+
+1. Arquivo do Portal de Dados Públicos (4.1.1):
+   O arquivo escolhido foi extraído do portal de dados públicos do Governo Brasileiro, 
+   relacionado a programas de pós-graduação. O arquivo foi carregado e armazenado em 
+   um bucket S3 utilizando a biblioteca boto3.
+
+2. Filtragem de Dados (4.1):
+   Para atender à cláusula de filtragem com dois operadores lógicos, foi implementada 
+   a função `filtrar_programas`. Os dados foram filtrados com base em:
+   
+   - Programas iniciados após o ano de 2010 (`AN_INICIO_PROGRAMA > 2010`);
+   - Programas em funcionamento (`DS_SITUACAO_PROGRAMA == 'EM FUNCIONAMENTO'`).
+
+   Além disso, um operador lógico adicional foi utilizado para garantir que fossem 
+   selecionados programas acadêmicos ou instituições com siglas que começassem com "U" 
+   (`NM_MODALIDADE_PROGRAMA == 'ACADÊMICO'` ou `SG_ENTIDADE_ENSINO.str.startswith('U')`).
+
+3. Funções de Agregação (4.2):
+   Duas funções de agregação foram implementadas na função `agregar_dados`:
+   
+   - Cálculo da média de anos de existência dos programas (`MEDIA_ANOS_EXISTENCIA`).
+   - Contagem total de programas por área de conhecimento e região (`TOTAL_PROGRAMAS`).
+
+4. Função Condicional (4.3):
+   A função condicional foi aplicada na função `adicionar_condicional`, que criou uma nova 
+   coluna chamada `INSTITUICAO`, indicando se a sigla da instituição de ensino começa com 
+   "U". Isso foi feito utilizando a função `apply()` com uma função lambda no pandas.
+
+5. Função de Conversão (4.4):
+   Para atender à função de conversão, a coluna `DT_SITUACAO_PROGRAMA` foi convertida para 
+   o tipo `datetime` usando a função `pd.to_datetime`. Essa conversão foi essencial para 
+   realizar as manipulações relacionadas a datas.
+
+6. Função de Data (4.5):
+   A função `calcular_tempo_modalidade` foi implementada para calcular o tempo que o programa 
+   está na modalidade acadêmica, em anos, a partir da diferença entre a data atual e a coluna 
+   `DT_SITUACAO_PROGRAMA`.
+
+7. Função de String (4.6):
+   A manipulação de strings foi utilizada na função condicional `adicionar_condicional`, 
+   onde a string da coluna `SG_ENTIDADE_ENSINO` foi verificada para determinar se a sigla 
+   começava com "U".
+
+---
+
+ENVIO DOS RESULTADOS PARA O S3:
+
+Uma nova função, `upload_to_s3`, foi criada para enviar os DataFrames gerados de volta ao 
+S3 em formato CSV. Dois arquivos foram gerados e enviados:
+   
+   - `df_filtrado.csv`: Contém os dados filtrados conforme as condições estabelecidas.
+   - `df_agregado.csv`: Contém os dados agregados com as médias e contagens calculadas por 
+      área de conhecimento e região.
+
+---
+
+VISUALIZAÇÃO DOS DADOS:
+
+A visualização dos DataFrames foi realizada antes do envio ao S3. Abaixo estão exemplos 
+das primeiras linhas dos DataFrames gerados:
+
+Exemplo do DataFrame Filtrado (`df_filtrado.csv`):
+
+SG_ENTIDADE_ENSINO  |  INSTITUICAO  |  ANOS_EXISTENCIA  |  TEMPO_MODALIDADE_ANOS
+--------------------------------------------------------------------------------
+UFABC               |  Sim          |  12               |  5.2
+UFMG                |  Sim          |  15               |  7.1
+
+Exemplo do DataFrame Agregado (`df_agregado.csv`):
+
+NM_AREA_CONHECIMENTO  |  NM_REGIAO  |  MEDIA_ANOS_EXISTENCIA  |  TOTAL_PROGRAMAS
+---------------------------------------------------------------------------------
+Ciências Exatas        |  Sudeste    |  12.5                   |  45
+Ciências Humanas       |  Nordeste   |  10.3                   |  30
+
+---
+
+CONCLUSÃO:
+
+Com a conclusão da Etapa 6, todas as partes do desafio foram atendidas conforme os 
+requisitos. O processamento de dados foi finalizado e os resultados foram enviados 
+com sucesso para o S3. Não há novas etapas a serem executadas.
+
+=========================================================

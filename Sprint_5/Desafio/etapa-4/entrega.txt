@@ -1,0 +1,56 @@
+
+=========================================================
+                  RELATÓRIO - ETAPA 4
+=========================================================
+
+DESCRIÇÃO DAS MODIFICAÇÕES:
+
+Na Etapa 4, o desafio evoluiu com a implementação de uma função condicional para a 
+manipulação dos dados, além da continuidade da filtragem e agregação dos dados. O 
+principal objetivo foi identificar se a sigla das instituições de ensino começa com 
+a letra "U" e adicionar essa informação ao DataFrame.
+
+---
+
+MODIFICAÇÕES REALIZADAS NO CÓDIGO:
+
+1. Função Condicional: Identificação de Instituições que Começam com 'U':
+   Uma nova função chamada adicionar_condicional foi adicionada para criar uma coluna 
+   no DataFrame filtrado que indica se a sigla da instituição de ensino começa com a letra "U".
+   
+   - Utilizando a função apply() do pandas, aplicamos uma função lambda que verifica 
+      se o valor da coluna SG_ENTIDADE_ENSINO (Sigla da Instituição de Ensino) começa com "U".
+   - A coluna resultante, chamada INSTITUICAO, contém os valores "Sim" se a sigla começar 
+      com "U" e "Não" caso contrário.
+   
+2. Filtragem e Agregação Anteriores:
+   Além da função condicional, as operações anteriores de filtragem e agregação, descritas 
+   na Etapa 3, foram mantidas. Os dados continuam sendo filtrados por:
+   
+   - Programas ativos ("EM FUNCIONAMENTO");
+   - Programas iniciados após o ano de 2010;
+   - Modalidade acadêmica ou sigla da instituição começando com "U".
+   
+   Após a filtragem, os dados são agregados para calcular a média de anos de existência e a 
+   quantidade total de programas por área de conhecimento e por região.
+
+3. Visualização e Verificação dos Dados:
+   Para verificar a nova coluna criada, o DataFrame com as instituições foi visualizado, 
+   mostrando as siglas das instituições e o valor correspondente na nova coluna INSTITUICAO.
+
+   O código exibe os primeiros registros com a seguinte visualização:
+   SG_ENTIDADE_ENSINO  |  INSTITUICAO
+   ----------------------------------
+   UFABC                |  Sim
+   UFMG                 |  Sim
+   UNICAMP              |  Sim
+   USP                  |  Sim
+   PUC-Rio              |  Não
+
+
+PRÓXIMAS ETAPAS:
+Na Etapa 5, o foco será aplicar outras operações de manipulação de strings e conversão 
+de dados, bem como continuar aprimorando o tratamento das datas e suas respectivas 
+transformações no contexto da base de dados.
+
+=========================================================
