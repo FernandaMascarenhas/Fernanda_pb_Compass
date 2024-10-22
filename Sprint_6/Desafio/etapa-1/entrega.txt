@@ -1,46 +1,91 @@
-### Análise do Gênero Romance e Drama: Relação entre Duração e Qualidade dos Títulos
+RELATÓRIO: UPLOAD DE ARQUIVOS CSV PARA O S3 UTILIZANDO DOCKER
 
-#### Introdução
+INTRODUÇÃO
+Este relatório descreve o processo de automação do upload de arquivos CSV 
+para um bucket S3 utilizando um script Python e um container Docker. O 
+objetivo era garantir que os arquivos `movies.csv` e `series.csv` fossem 
+enviados para o Amazon S3, em uma estrutura de diretórios baseada na data 
+de execução do upload.
 
-A indústria do entretenimento é marcada pela diversidade de títulos em diferentes gêneros, sendo o Romance e o Drama dois dos mais populares entre o público. Nesta análise, buscaremos explorar a relação entre a duração dos filmes e séries nesses gêneros e a sua qualidade, medida através de avaliações e número de votos. Para isso, utilizaremos dados provenientes de arquivos CSV, que contêm informações relevantes sobre os títulos, além de consultar a API do TMDB para complementar e atualizar essas informações.
+1. ESTRUTURA DO PROJETO
+O projeto foi organizado em um diretório local chamado `Desafio`, que contém 
+uma subpasta `etapa-1` com os seguintes arquivos:
+- `movies.csv` e `series.csv`: Arquivos CSV a serem enviados para o S3.
+- `upload_csv_to_s3.py`: Script Python responsável por fazer o upload dos arquivos para o S3.
+- `Dockerfile`: Arquivo de configuração para construir a imagem Docker.
 
-#### Objetivos da Análise
+2. CONFIGURAÇÃO DO SCRIPT PYTHON
+Foi criado um script Python (`upload_csv_to_s3.py`) para automatizar o processo 
+de upload. O script realiza as seguintes operações:
+- Utiliza a biblioteca `boto3` para interagir com o serviço S3 da AWS.
+- Lê os arquivos CSV no diretório local e, com base no nome do arquivo, determina 
+   o caminho apropriado no bucket S3 (diretórios "Movies" ou "Series").
+- Organiza os arquivos no bucket S3 conforme a data atual, criando uma estrutura 
+   no formato `AAAA/MM/DD` para cada upload.
+- Caso o upload seja bem-sucedido, o caminho no S3 é exibido no terminal. Se 
+   ocorrer algum erro, uma mensagem é exibida com a descrição do problema.
 
-A proposta é responder a quatro perguntas centrais que guiarão nossa investigação:
+3. CONFIGURAÇÃO DO DOCKERFILE
+Um `Dockerfile` foi criado para definir o ambiente do container Docker. As principais 
+etapas realizadas pelo `Dockerfile` foram:
+- Utilizar uma imagem base do Python (`python:3.9-slim`), que é uma versão leve do Python.
+- Definir o diretório de trabalho no container como `/app`.
+- Copiar todos os arquivos do diretório local para o container, permitindo que o script 
+   Python e os arquivos CSV sejam acessíveis no ambiente do container.
+- Instalar a biblioteca `boto3`, necessária para o upload de arquivos para o S3.
+- Configurar o container para rodar o script automaticamente quando o container for iniciado.
 
-1. **Filmes/séries de maior duração tendem a receber notas mais altas?**  
-   Esta questão visa identificar se há uma correlação entre a duração dos títulos e suas avaliações. Para isso, calcularemos a média das notas de filmes e séries de diferentes durações e analisaremos se os mais longos tendem a ser avaliados de maneira mais positiva.
+4. CONFIGURAÇÃO DE CREDENCIAIS AWS
+Antes de rodar o container, foram configuradas as credenciais da AWS, necessárias para 
+que o script Python pudesse autenticar e enviar os arquivos para o S3. As variáveis de ambiente utilizadas foram:
+- `AWS_ACCESS_KEY_ID`: Chave de acesso da AWS.
+- `AWS_SECRET_ACCESS_KEY`: Chave secreta de acesso da AWS.
+- `AWS_SESSION_TOKEN`: Token temporário da sessão (quando necessário).
 
-2. **Há uma duração ideal para filmes de Romance e Drama, com base na nota média e no número de votos?**  
-   Buscaremos entender se existe uma duração específica que resulta em melhores avaliações, considerando também o volume de votos recebidos, que pode indicar a popularidade do título.
+Essas variáveis foram exportadas no terminal usando o comando `export`, tornando-as d
+isponíveis para o ambiente Docker.
 
-3. **Qual é o tempo médio de duração dos filmes e séries que receberam as melhores avaliações?**  
-   Esta análise focará em determinar a duração média dos títulos com notas superiores a um certo valor, como 8, para identificar se esses filmes e séries apresentam características comuns em relação à duração.
+5. CONSTRUÇÃO DA IMAGEM DOCKER
+Com os arquivos preparados, a imagem Docker foi construída usando o comando:
 
-4. **Os títulos com maiores tempos de duração também são os mais populares, conforme o número de votos?**  
-   Investigaremos se a duração está relacionada ao número de votos recebidos, o que poderia indicar uma maior aceitação ou reconhecimento por parte do público.
+`sudo docker build -t upload-csv-to-s3 .`
 
-#### Metodologia
+Este comando cria uma imagem Docker com base no `Dockerfile`, contendo o script 
+Python e as dependências necessárias para rodar o upload.
 
-Para realizar esta análise, utilizaremos os seguintes dados:
+6. EXECUÇÃO DO CONTAINER DOCKER
+Após a construção da imagem, o container foi executado com o seguinte comando:
 
-- **Arquivo CSV**: O conjunto de dados inicial será lido a partir de um arquivo CSV que contém informações sobre filmes e séries, como duração, nota média, número de votos e gênero. Faremos uma filtragem para focar apenas nos gêneros Romance e Drama.
+`sudo docker run -v /home/fernanda-mascarenhas/Fernanda_pb_Compass/Sprint_6/Desafio/etapa-1:/app/Desafio/etapa-1 \
+  -e AWS_ACCESS_KEY_ID="$AWS_ACCESS_KEY_ID" \
+  -e AWS_SECRET_ACCESS_KEY="$AWS_SECRET_ACCESS_KEY" \
+  -e AWS_SESSION_TOKEN="$AWS_SESSION_TOKEN" \
+  upload-csv-to-s3`
 
-- **API do TMDB**: Para complementar os dados do CSV, utilizaremos a API do TMDB para obter informações adicionais e atualizadas, como a duração, nota média e número de votos dos títulos. Isso garantirá que nossa análise esteja baseada em dados completos e precisos.
+Esse comando realiza as seguintes ações:
+- `-v`: Mapeia o diretório local onde estão os arquivos CSV para o diretório 
+   equivalente dentro do container Docker. Isso permite que o container acesse 
+   os arquivos necessários para o upload.
+- `-e`: Passa as credenciais da AWS (chave de acesso, chave secreta e token 
+   de sessão) como variáveis de ambiente para o container.
+- `upload-csv-to-s3`: Nome da imagem Docker a ser executada.
 
-#### Fluxo de Trabalho
+7. UPLOAD DOS ARQUIVOS PARA O S3
+Com o container rodando, o script Python foi executado automaticamente, fazendo 
+o upload dos arquivos `movies.csv` e `series.csv` para o bucket S3, conforme a 
+seguinte estrutura de diretórios:
 
-1. **Ingestão dos Dados**: Ler e filtrar os dados do arquivo CSV para extrair títulos dos gêneros Romance e Drama, coletando as colunas relevantes, como duração, nota média e número de votos.
+- Movies: `s3://<bucket-name>/Raw/Local/CSV/Movies/AAAA/MM/DD/movies.csv`
+- Series: `s3://<bucket-name>/Raw/Local/CSV/Series/AAAA/MM/DD/series.csv`
 
-2. **Processamento e Análise**: 
-   - Calcular a correlação entre duração e nota média.
-   - Determinar a duração média dos títulos com as melhores avaliações.
-   - Analisar a relação entre duração e número de votos.
+8. VERIFICAÇÃO DO UPLOAD
+Ao final da execução, o terminal exibiu mensagens indicando o sucesso do upload, 
+mostrando o caminho completo de cada arquivo no S3. Foi possível confirmar o 
+sucesso do processo ao verificar os arquivos no console da AWS S3.
 
-3. **Complementação com API**: Utilizar a API do TMDB para obter informações que possam estar faltando no CSV, como dados atualizados sobre duração e avaliação, garantindo a robustez da análise.
-
-4. **Conclusões**: Com base nos resultados obtidos, responderemos às perguntas formuladas e discutiremos as implicações dos achados, oferecendo insights sobre como a duração pode influenciar a percepção de qualidade em filmes e séries de Romance e Drama.
-
-#### Considerações Finais
-
-Esta análise não apenas contribuirá para uma compreensão mais profunda do consumo de conteúdo nos gêneros Romance e Drama, mas também poderá servir como base para futuras investigações sobre tendências no entretenimento. Com a metodologia proposta, esperamos trazer à luz padrões que possam ser úteis tanto para criadores de conteúdo quanto para o público em geral.
+CONCLUSÃO
+O processo de upload de arquivos CSV para o Amazon S3 foi automatizado com sucesso 
+utilizando um script Python encapsulado em um container Docker. A utilização do Docker 
+garante que o ambiente seja facilmente reproduzível, facilitando a manutenção e execução 
+do projeto em diferentes máquinas ou ambientes. A organização dos arquivos no S3 com 
+base na data de execução oferece uma maneira prática e eficiente de gerenciar os dados.
