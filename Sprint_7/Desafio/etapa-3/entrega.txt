@@ -1,0 +1,88 @@
+=========================================================
+                  RELATÓRIO - ETAPA 3
+=========================================================
+
+**DESCRIÇÃO:**
+Na terceira etapa do projeto, implementamos uma camada (ou *layer*) para a função 
+Lambda no AWS, visando otimizar o fluxo de trabalho e evitar redundâncias. Essa 
+camada foi criada para carregar as dependências necessárias, como `pandas`, `boto3`, 
+`requests` e outras bibliotecas usadas na função Lambda, tornando o código modular e 
+simplificado. O uso da *layer* também reduz o tamanho do pacote principal da função 
+Lambda, que agora pode carregar automaticamente as dependências do ambiente, sem a 
+necessidade de embuti-las no código.
+
+Esta camada permitiu que a função Lambda processasse arquivos CSV diretamente a 
+partir do Amazon S3, extraindo IDs do IMDb, fazendo requisições à API do TMDB e, 
+por fim, enviando os dados para o Amazon S3. Esta abordagem otimiza o processo de 
+manipulação de dados, facilitando a reutilização e a manutenção da função Lambda.  
+
+=========================================================
+
+**CÓDIGO EXPLICADO:**
+
+1. **IMPORTAÇÃO DE BIBLIOTECAS E EXCEÇÕES**  
+   - As bibliotecas necessárias são carregadas, incluindo `boto3` para integração 
+      com o S3, `pandas` para manipulação de dados tabulares, `requests` para 
+      requisições HTTP à API do TMDB, e `json` para manipulação de dados JSON.
+   - A exceção `ClientError` da biblioteca `botocore.exceptions` é usada para 
+      lidar com possíveis erros ao interagir com o S3.
+
+2. **FUNÇÃO `extract_imdb_ids`**  
+   - Carrega um arquivo CSV a partir de um caminho específico e extrai uma coluna 
+      chamada `id`. Esta coluna contém os IDs do IMDb, que são necessários para as 
+      consultas à API do TMDB.
+   - Caso a coluna `id` não exista, é lançada uma exceção `ValueError`.
+
+3. **FUNÇÃO `fetch_tmdb_data`**  
+   - Realiza requisições à API do TMDB usando os IDs do IMDb e coleta os dados em 
+      lotes para serem armazenados em arquivos JSON.
+   - Para cada ID do IMDb, a função realiza uma requisição para a API usando 
+      `requests.get`. Se a resposta for bem-sucedida, o registro é armazenado em um 
+      lote. A função verifica constantemente se o limite de registros (100) ou o 
+      tamanho do arquivo (10 MB) foi alcançado, e, caso positivo, armazena o lote 
+      atual em `data_batches`.
+   - Caso ocorra um erro, uma mensagem é exibida e a função continua processando o 
+      próximo ID. Entre as requisições, um intervalo de espera de 0,5 segundos é 
+      incluído para evitar sobrecarga na API.
+
+4. **FUNÇÃO `upload_to_s3`**  
+   - Envia arquivos JSON ao bucket S3. Cada arquivo é nomeado de acordo com sua 
+      ordem (ex.: `data_batch_X.json`), garantindo que os dados sejam enviados de 
+      forma ordenada e organizada no S3.
+   - Em caso de falha no upload, a exceção `ClientError` é capturada, e uma mensagem 
+      de erro específica é exibida, informando o nome do arquivo que não pôde ser enviado.
+
+5. **FUNÇÃO `lambda_handler`**  
+   - Função principal da Lambda, que inicia o processo de extração, transformação e 
+      carregamento dos dados.
+   
+   **Etapas da função `lambda_handler`:**
+   - **Configuração de Autenticação:** Carrega as credenciais necessárias do TMDB 
+      e o nome do bucket S3 usando variáveis de ambiente.
+   - **Configuração do Cliente S3:** Inicializa um cliente S3 utilizando `boto3` para 
+      realizar operações de download e upload de arquivos.
+   
+   - **Download dos Arquivos CSV do S3 para a Lambda:**  
+     A função baixa os arquivos `movies_filtrado2.csv` e `series_filtrado2.csv` para 
+     o diretório `/tmp` na Lambda. Caso ocorra uma falha no download, uma mensagem de 
+     erro específica é exibida e a função encerra.
+     
+   - **Extração dos IDs do IMDb:**  
+     Utiliza a função `extract_imdb_ids` para extrair os IDs do IMDb dos arquivos CSV 
+     locais baixados, gerando listas de IDs para filmes e séries separadamente.
+
+   - **Configuração e Requisição dos Dados da API do TMDB:**  
+     Define a URL e os cabeçalhos de autenticação necessários para acessar a API do 
+     TMDB. Em seguida, chama a função `fetch_tmdb_data` para realizar requisições com 
+     os IDs extraídos, armazenando as respostas em lotes JSON.
+
+   - **Upload dos Lotes JSON ao S3:**  
+     Define um caminho dinâmico de armazenamento no S3 com base na data atual 
+     (ano/mês/dia). Os dados de filmes e séries são enviados separadamente para o S3, 
+     com cada lote de dados JSON sendo armazenado em uma estrutura organizada.
+   
+   - **Finalização:**  
+     Ao final, uma mensagem é exibida indicando que o processo de upload dos dados foi 
+     concluído com sucesso.
+
+=========================================================

@@ -1,0 +1,51 @@
+=========================================================
+                  RELATÓRIO - ETAPA 1
+=========================================================
+
+DESCRIÇÃO:
+Nesta primeira etapa do desafio de ingestão de dados via API do TMDB, realizamos 
+a filtragem inicial dos dados brutos obtidos para análise e persistência no Amazon 
+S3. Os dados foram organizados a partir de dois arquivos CSV locais, um contendo 
+informações sobre filmes e outro sobre séries. Nosso objetivo foi extrair apenas 
+as entradas relevantes para as análises futuras, filtrando por gênero e ano de 
+lançamento e, em seguida, preparar esses arquivos para armazenamento na camada 
+RAW Zone do S3 em seu formato de origem (JSON).
+
+ESTRUTURA DO CÓDIGO:
+
+1. IMPORTAÇÃO E FILTRAGEM DOS DADOS:
+   - Os arquivos `movies.csv` e `series.csv` foram carregados usando a biblioteca Pandas. 
+   - Com uma função customizada, aplicamos um filtro de gênero, retendo apenas os 
+      registros que possuem ambos os gêneros "Drama" e "Romance", pois essas 
+      categorias são o foco da análise.
+   - Convertendo a coluna de ano de lançamento para um formato numérico, pudemos 
+      aplicar um filtro adicional para incluir apenas títulos lançados a partir 
+      de 2020, garantindo a relevância temporal dos dados. 
+   - Para evitar duplicidade, realizamos uma limpeza final, mantendo apenas uma 
+      entrada única por título (campo `id`).
+
+2. SALVAMENTO DOS RESULTADOS FILTRADOS:
+   - Após o processo de filtragem e limpeza, os dados resultantes foram salvos 
+      em novos arquivos CSV: `movies_filtrado2.csv` e `series_filtrado2.csv`. 
+      Estes arquivos representam conjuntos de dados limpos e específicos para 
+      nossos objetivos, que agora estão prontos para serem transferidos ao S3.
+
+3. CONFIGURAÇÃO DO CONTAINER DOCKER:
+   - Para padronizar o ambiente e automatizar o processo, criamos um Dockerfile 
+      que configura um container com Python e instala o módulo `boto3`, necessário 
+      para comunicação com o S3.
+   - Ao executar o container, ele inicia o processo de upload dos arquivos 
+      filtrados para o S3, simplificando o gerenciamento do ambiente e permitindo 
+      reprodutibilidade do processo.
+
+4. UPLOAD DOS ARQUIVOS PARA O S3:
+   - O script `upload_csv_to_s3.py` foi configurado para realizar o upload dos 
+      arquivos `movies_filtrado2.csv` e `series_filtrado2.csv` para o bucket S3.
+   - Utilizamos uma estrutura de pastas organizada com base no tipo de dado e 
+      na data de upload, garantindo que cada arquivo fosse armazenado de forma 
+      organizada, na pasta `Raw/Local/CSV/Movies` ou `Raw/Local/CSV/Series`, 
+      seguido pela data em que foram gerados.
+   - O upload foi executado com o auxílio do cliente `boto3`, configurado para 
+      armazenar os dados na camada RAW Zone do bucket S3 `desafio-final-fer`.
+
+=========================================================

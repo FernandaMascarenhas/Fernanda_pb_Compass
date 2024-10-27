@@ -1,0 +1,7 @@
+.env
+venv/
+lambda_layer/
+python/
+lambda_env/
+movies.csv
+series.csv

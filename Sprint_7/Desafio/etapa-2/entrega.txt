@@ -1,0 +1,65 @@
+=========================================================
+                  RELATÓRIO - ETAPA 2
+=========================================================
+
+DESCRIÇÃO:
+Na segunda etapa do desafio de ingestão de dados do TMDB, realizamos testes 
+locais com o objetivo de verificar o funcionamento completo do fluxo de extração 
+e upload dos dados ao Amazon S3. Nesta fase, foram criadas funções específicas 
+para extrair IDs de filmes e séries de arquivos CSV, solicitar dados da API do 
+TMDB utilizando esses IDs, e, por fim, armazenar os dados obtidos em formato JSON 
+no Amazon S3. Cada uma das funções foi testada individualmente e integrada para 
+garantir a eficiência e confiabilidade do processo de coleta e upload dos dados.
+
+ESTRUTURA DO CÓDIGO:
+
+1. EXTRAÇÃO DOS IDs DO IMDb:
+   - A função `extract_imdb_ids` é responsável por carregar os IDs do IMDb 
+      diretamente de arquivos CSV com colunas específicas, onde `id` representa 
+      o identificador de cada item. A função verifica a presença desta coluna no 
+      arquivo e retorna uma lista de IDs, permitindo que apenas dados válidos 
+      sejam processados. 
+   - Esta função contribui para modularidade e eficiência, extraindo IDs de 
+      filmes e séries separados e oferecendo uma base de dados clara para a 
+      próxima etapa de coleta.
+
+2. COLETA DOS DADOS DA API DO TMDB:
+   - A função `fetch_tmdb_data` é responsável por fazer chamadas à API do TMDB 
+      usando cada ID do IMDb para obter informações detalhadas sobre filmes e séries.
+   - Configuramos limites para o número de registros e o tamanho dos arquivos 
+      em MB (no máximo 100 registros e 10 MB por arquivo JSON) a fim de garantir 
+      que cada lote de dados gerado permaneça dentro dos padrões exigidos pela API e S3.
+   - Em cada iteração, a função faz a requisição usando a URL da API do TMDB e os 
+      cabeçalhos de autenticação necessários. A função também implementa uma 
+      verificação de tamanho e número de registros por lote, para agrupar os 
+      dados em arquivos JSON conforme os limites especificados. Caso o tamanho 
+      ou número de registros seja atingido, o lote atual é adicionado a 
+      `data_batches`, uma lista que armazena cada grupo de dados JSON até que 
+      o lote final esteja completo.
+   - A função inclui ainda uma espera de 0.5 segundos entre requisições para evitar 
+      sobrecarga na API, além de tratamento de erros, que informa o status de cada 
+      ID processado.
+
+3. ENVIO DOS DADOS PARA O S3:
+   - A função `upload_to_s3` envia os dados JSON gerados no passo anterior ao 
+      Amazon S3, cada lote de dados sendo armazenado em pastas específicas dentro 
+      do bucket S3. A estrutura do caminho de armazenamento é organizada por data 
+      (ano/mês/dia) e tipo de dados (filmes ou séries).
+   - Utilizando o cliente `boto3`, cada lote de dados JSON é enviado e armazenado 
+      com um nome específico (`data_batch_X.json`), que facilita a recuperação e o 
+      controle dos dados enviados.
+   - Caso ocorra algum erro durante o upload, uma mensagem de erro detalhada é 
+      exibida, mantendo a integridade do processo e permitindo a identificação 
+      de falhas específicas.
+
+4. FUNÇÃO PRINCIPAL E VARIÁVEIS DE AMBIENTE:
+   - A função `main` inicia o processo carregando variáveis de ambiente, como a 
+      chave da API do TMDB e as credenciais do S3, usando o `dotenv` para configurar 
+      automaticamente o acesso à API e ao bucket.
+   - Após a configuração, a função chama os módulos de extração dos IDs e de coleta 
+      dos dados para ambos os arquivos (filmes e séries) e, em seguida, executa o 
+      upload para o S3.
+   - Utilizamos um caminho base dinâmico no S3, que é atualizado diariamente para 
+      organizar melhor os arquivos de dados ao longo do tempo. 
+
+=========================================================
