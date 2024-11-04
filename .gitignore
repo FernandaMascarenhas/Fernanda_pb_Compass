@@ -5,3 +5,8 @@ python/
 lambda_env/
 movies.csv
 series.csv
+animais.csv
+df_nomes_1.csv
+df_nomes_2.csv
+df_resultado_por_pais_geracao.csv
+nomes_aleatorios.txt

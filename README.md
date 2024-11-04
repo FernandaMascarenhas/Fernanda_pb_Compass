@@ -37,3 +37,4 @@ Sou uma pessoa caseira, mas aprecio momentos em ambientes sociais, onde gosto de
 5. [Sprint 5](Sprint_5/README.md)
 6. [Sprint 6](Sprint_6/README.md)
 7. [Sprint 7](Sprint_7/README.md)
+8. [Sprint 8](Sprint_8/README.md)
