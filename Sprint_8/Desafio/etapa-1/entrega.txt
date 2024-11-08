@@ -1,0 +1,81 @@
+=========================================================
+                  RELATÓRIO - ETAPA 1
+=========================================================
+
+DESCRIÇÃO:
+Nesta primeira etapa do desafio de construção do Data Lake para Filmes 
+e Séries, realizamos a ingestão e pré-processamento dos dados brutos. 
+Utilizamos arquivos CSV locais contendo informações detalhadas sobre 
+filmes e séries, e cada tipo de dado foi carregado, transformado e 
+armazenado de forma organizada no Amazon S3. Decidimos dividir o 
+processamento em dois scripts distintos, um para cada tipo de dado, de 
+forma a garantir flexibilidade e eficiência nas transformações.
+
+1. IMPORTAÇÃO E FILTRAGEM DOS DADOS:
+   - Utilizamos o AWS Glue como ferramenta principal para processar os dados 
+      contidos nos arquivos `movies.csv` e `series.csv`. A escolha do Glue se 
+      deu pela integração nativa com o Amazon S3 e a capacidade de manipular 
+      grandes volumes de dados com facilidade.
+   - No início dos scripts, configuramos o contexto Spark e Glue, permitindo 
+      o uso de DataFrames e DynamicFrames para transformação de dados.
+   - Os dados foram carregados diretamente do S3 com `create_dynamic_frame.from_options`, 
+      especificando o delimitador `|` e indicando que os arquivos contêm cabeçalhos. 
+      Isso simplifica o parsing dos dados, possibilitando uma leitura rápida e padronizada 
+      dos arquivos CSV.
+   - Em seguida, aplicamos a transformação `ApplyMapping` para definir o esquema 
+      de cada coluna, realizando conversões de tipo necessárias. Por exemplo:
+     - `anoLancamento` foi convertido para `int`, permitindo operações numéricas e 
+        facilitando a aplicação de filtros por ano.
+     - `tempoMinutos` e `notaMedia` foram convertidos para `float`, garantindo 
+        precisão em cálculos de tempo e média.
+     - Essa configuração permite que as colunas estejam prontas para análises 
+        posteriores e garante compatibilidade com consultas SQL e operações de agregação.
+
+2. MOTIVAÇÃO PARA SEPARAR OS SCRIPTS:
+   - **Estrutura de Dados Específica:** Cada arquivo CSV possui diferenças de 
+      estrutura e campos exclusivos. Por exemplo, `series.csv` inclui o campo 
+      `anoTermino`, que não está presente em `movies.csv`. A divisão em scripts 
+      separados permite que cada arquivo seja tratado de forma específica, evitando 
+      verificações e tratamentos desnecessários.
+   - **Facilidade na Escalabilidade e Manutenção:** Com dois scripts, fica mais 
+      simples atualizar o pipeline quando novos requisitos surgirem para um dos 
+      tipos de dados. Por exemplo, se for necessário adicionar novos campos 
+      específicos de filmes ou séries, o ajuste será feito apenas no script relevante, 
+      reduzindo erros e complexidade.
+   - **Otimização de Recursos:** A separação dos scripts permite que ambos sejam 
+      executados em paralelo no AWS Glue, reduzindo o tempo total de execução e 
+      utilizando recursos de forma eficiente.
+
+3. FILTRAGEM E LIMPEZA DOS DADOS:
+   - Após a conversão de tipos, aplicamos filtros específicos utilizando a função `Filter.apply`:
+     - Retemos apenas registros cujo gênero seja "Drama,Romance", pois essas 
+        categorias são o foco de análise.
+     - Garantimos que os campos `anoLancamento` e `tempoMinutos` não sejam 
+        nulos, assegurando a qualidade e consistência dos dados.
+   - A limpeza de dados incluiu a remoção de registros duplicados. Utilizamos 
+      a função `dropDuplicates` para manter apenas uma entrada por `id`, essencial 
+      para evitar redundâncias no armazenamento e análises futuras.
+   - Essas etapas de filtro e limpeza foram essenciais para garantir que os dados 
+      armazenados no S3 estivessem prontos para consultas eficientes e consistentes 
+      na camada Trusted.
+
+4. SALVAMENTO DOS DADOS FILTRADOS:
+   - Os dados resultantes foram então salvos no Amazon S3 em formato Parquet, 
+      com compressão `snappy`, um formato de alta performance que reduz o espaço 
+      de armazenamento e melhora o desempenho em consultas futuras.
+   - Filmes foram salvos na pasta `Trusted/movies_csv` e séries na pasta 
+      `Trusted/series_csv`, de acordo com a organização:
+     - `s3://desafio-final-fer/Trusted/movies_csv/` para filmes.
+     - `s3://desafio-final-fer/Trusted/series_csv/` para séries.
+   - Esse padrão de pastas e o uso de Parquet visam facilitar o acesso e a consulta a dados, garantindo uma estrutura lógica de armazenamento.
+
+5. PROCESSO DE EXECUÇÃO:
+   - Cada script foi configurado como um Job no AWS Glue, o que permite 
+      controle de execução dentro do ambiente da AWS.
+   - As configurações de execução foram padronizadas para garantir a 
+      reprodutibilidade do processo e a consistência no armazenamento dos dados.
+   - Ao final de cada execução, o `job.commit()` assegura que as transformações 
+      e carregamentos sejam concluídos, registrando o job como completo e pronto 
+      para uso na camada Trusted do Data Lake.
+
+=========================================================

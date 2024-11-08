@@ -130,6 +130,8 @@ Durante o desenvolvimento e testes, algumas dificuldades foram enfrentadas:
 
 Essas dificuldades foram superadas com ajustes nas configurações da Lambda, correção das credenciais de autenticação e modificações na lógica de criação e envio de lotes.
 
+# Certificado
+
 ## Data & Analytics com AWS
 
 Certificado obtido pelo curso de Data & Analytics com AWS, por concluir a trilha e desafio da Sprint 7.

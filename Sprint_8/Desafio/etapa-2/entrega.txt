@@ -1,0 +1,72 @@
+=========================================================
+                  RELATÓRIO - ETAPA 2
+=========================================================
+
+DESCRIÇÃO:
+Nesta segunda etapa do projeto, processamos dados em formato JSON 
+oriundos da API do TMDB, referentes a filmes e séries, e os armazenamos 
+de forma organizada no Amazon S3. Esse processamento visa garantir que a 
+estrutura de dados seja otimizada para futuras análises e consultas. Os 
+dados foram carregados, transformados e salvos na camada Trusted, utilizando 
+o AWS Glue para facilitar a manipulação de JSONs complexos e explorar 
+informações detalhadas sobre filmes e séries.
+
+ESTRUTURA DO CÓDIGO:
+
+1. CONFIGURAÇÃO E CARREGAMENTO DOS DADOS:
+   - Utilizamos o AWS Glue, que permite a leitura e transformação eficiente 
+      de arquivos JSON complexos armazenados no S3. 
+   - No início dos scripts, configuramos Spark e Glue, e definimos o schema 
+      dos arquivos JSON, o que é essencial para estruturar corretamente os 
+      dados aninhados e heterogêneos dos JSONs.
+   - **Schema Detalhado:** Definimos um schema específico para cada tipo de 
+      dado (filmes e séries). Esse schema foi necessário para mapear estruturas 
+      aninhadas, permitindo o acesso a campos importantes como `id`, `title`, 
+      `release_date`, `vote_average` e `vote_count` nos JSONs.
+   - **Carregamento Multiline:** A leitura dos JSONs foi realizada com a 
+      opção `multiline`, permitindo o parsing correto de arquivos complexos 
+      com estruturas de dados aninhadas e arrays.
+
+2. TRANSFORMAÇÃO DOS DADOS:
+   - **Explosão dos Arrays:** Usamos `explode` para expandir a coluna de arrays, 
+      como `movie_results` e `tv_results`. Com isso, transformamos listas de 
+      filmes e séries em registros individuais, facilitando a manipulação e 
+      extração de dados específicos.
+   - **Seleção de Colunas Relevantes:** Após a explosão, selecionamos apenas as 
+      colunas necessárias, garantindo que o DataFrame final contenha informações 
+      cruciais para a análise, como:
+     - `id`: identificador único.
+     - `title` (para filmes) e `name` (para séries): título principal.
+     - `genre_ids`: lista de IDs de gêneros.
+     - `popularity`, `release_date` (ou `first_air_date` para séries), `vote_average`, e `vote_count`.
+   - Esta filtragem otimiza o DataFrame final, facilitando o armazenamento e 
+      consultas futuras na camada Trusted.
+
+3. CONVERSÃO PARA DYNAMICFRAME E SALVAMENTO NO S3:
+   - Convertemos o DataFrame para DynamicFrame para compatibilidade com o Glue, 
+      permitindo a gravação direta no S3.
+   - Utilizamos a compressão `snappy` e salvamos os dados no formato Parquet, 
+      garantindo um armazenamento compacto e que suporta consultas rápidas.
+   - Os dados foram organizados da seguinte forma:
+     - **Filmes:** `s3://desafio-final-fer/Trusted/movies_json/`
+     - **Séries:** `s3://desafio-final-fer/Trusted/series_json/`
+   - Esse padrão de pastas facilita a segmentação dos dados e permite uma 
+      estrutura de diretórios padronizada para as camadas do Data Lake.
+
+4. PROCESSO DE EXECUÇÃO:
+   - Cada script foi configurado como um Job no AWS Glue, com a função 
+      `job.commit()` ao final para garantir o registro de sucesso e permitir 
+      execuções agendadas. 
+   - A separação de processamento para filmes e séries garante que cada 
+      conjunto de dados seja transformado conforme sua estrutura específica, 
+      reduzindo complexidade e melhorando a eficiência.
+   - Ao final da execução, os dados estruturados foram armazenados no S3, 
+      prontos para uso em análises avançadas e em processos ETL subsequentes.
+
+CONCLUSÃO:
+A segunda etapa permitiu transformar dados complexos de JSON para uma 
+estrutura Parquet, organizada e eficiente, que facilita o consumo na 
+camada Trusted. A combinação de leitura multi-line e schema definido 
+assegurou que as informações detalhadas sobre filmes e séries fossem 
+corretamente estruturadas e prontas para análise.
+=========================================================
