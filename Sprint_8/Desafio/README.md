@@ -1,89 +1,111 @@
-# Desafio de Data Lake - Filmes e Séries
-
-Este projeto é um desafio para construir um Data Lake que facilite a análise de dados complexos de filmes e séries, extraídos da API do TMDB e armazenados na AWS. O objetivo é organizar esses dados de forma estruturada e acessível, para responder a perguntas sobre a relação entre **duração**, **avaliações** e **popularidade** de títulos de Romance e Drama. As etapas incluem ingestão, processamento e disponibilização dos dados no Amazon S3 e consultas no Amazon Athena.
+Claro! Vou estruturar o README e incluir tópicos detalhados das etapas 1 e 2, conforme os relatórios que você enviou, destacando as abordagens e decisões técnicas para cada fase do projeto.
 
 ---
 
-## Descrição do Desafio
-O objetivo deste desafio é construir um Data Lake usando o Amazon S3 e AWS Glue, automatizando o processamento e transformação de dados de filmes e séries do TMDB. O projeto está estruturado em duas etapas principais:
-1. Realizar a ingestão dos arquivos JSON e CSV para a camada Raw no S3.
-2. Transformar e processar os dados, armazenando-os em formato Parquet na camada Trusted, para consultas e análises no Amazon Athena.
+# Desafio de Data Lake - Filmes e Séries
 
-### Uso de Quatro Scripts ao Invés de Dois
-Optei por dividir o código em quatro scripts distintos, em vez de usar apenas dois, para lidar melhor com a complexidade dos dados e o processo de transformação. Essa divisão permitiu:
-- Separar a ingestão e transformação dos dados de filmes e séries, dada a estrutura única de cada um.
-- Tratar especificamente o JSON aninhado com diferentes níveis de profundidade, garantindo que os schemas fossem configurados corretamente para filmes e séries individualmente.
-- Maior flexibilidade e modularidade para ajustes e depurações, tornando mais fácil corrigir erros e adaptar o processo a diferentes tipos de análise.
+## Visão Geral
+Este projeto é um desafio para construir um Data Lake de análise de dados de filmes e séries, utilizando dados extraídos da API do TMDB e armazenados na AWS. O Data Lake foi projetado para permitir a análise de métricas como duração, avaliações e popularidade, especificamente para os gêneros Romance e Drama, facilitando consultas complexas de dados com o Amazon Athena.
+
+---
+
+## Objetivo do Projeto
+O principal objetivo deste desafio é implementar um Data Lake na AWS que facilite a ingestão, processamento e disponibilização de dados de filmes e séries, com foco em análises profundas de duração e qualidade dos títulos. Para isso, o projeto é dividido em duas etapas principais:
+1. **Etapa 1 - Ingestão dos Arquivos Brutos para o S3**
+2. **Etapa 2 - Processamento e Organização dos Dados para Consultas no Athena**
+
+### Questões Analisadas
+O Data Lake foi estruturado para responder a questões específicas de análise, incluindo:
+- Relação entre a duração de títulos e a avaliação recebida.
+- Identificação da "duração ideal" de filmes e séries baseando-se na média de notas e número de votos.
+- Determinação de quais títulos mais longos também são os mais populares em termos de avaliação e quantidade de votos.
 
 ---
 
 ## Estrutura do Projeto
 
-### Etapa 1: Ingestão de Dados
-Nesta etapa, eu preparei e carreguei os arquivos JSON e CSV brutos na camada **Raw** do S3, conforme a estrutura abaixo:
-1. **Organização no Bucket S3:** Estruturei pastas para armazenar dados brutos na camada Raw e dados processados na camada Trusted.
-2. **Ingestão dos Arquivos:** Carreguei arquivos JSON e CSV, contendo informações detalhadas de filmes e séries.
-3. **Organização por Data de Ingestão:** Essa estrutura permite um controle de versões e facilita auditorias de ingestão.
+### Organização do Amazon S3
+Para facilitar o gerenciamento e controle das versões dos dados, o bucket S3 foi estruturado nas camadas **Raw** e **Trusted**, com a seguinte organização:
 
-### Etapa 2: Processamento e Organização
-Esta etapa foca na transformação dos dados para a camada Trusted, garantindo sua estrutura e acessibilidade para análises:
-1. **Leitura e Estruturação do JSON Aninhado:** O JSON possui diversas camadas, então precisei especificar o schema manualmente para que o AWS Glue conseguisse interpretar cada campo corretamente.
-2. **Explosão de Arrays e Seleção de Colunas:** Usei o recurso de `explode` para dividir as colunas de arrays, facilitando o acesso e a transformação dos dados.
-3. **Conversão para Parquet:** Converti os dados para Parquet com compressão `snappy`, garantindo uma leitura rápida para consultas futuras.
-4. **Armazenamento na Camada Trusted:** Armazenei os dados processados na camada Trusted do S3, prontos para consultas no Athena.
+- `s3://desafio-final-fer/Raw/Local/CSV/` - Dados brutos em CSV.
+- `s3://desafio-final-fer/Raw/TMDB/` - Dados brutos em JSON.
+- `s3://desafio-final-fer/Trusted/` - Dados processados em formato Parquet.
 
----
+### Estrutura dos Dados CSV
+Os dados de filmes e séries incluem diversas informações, com destaque para:
+- **Séries:** Campos como `id`, `tituloPincipal`, `anoTermino`, `genero` e `numeroVotos`.
+- **Filmes:** Campos como `id`, `tituloOriginal`, `anoLancamento` e `genero`.
 
-## Motivadores e APIs Utilizadas
+### Estrutura dos Dados JSON
+Os dados de filmes e séries extraídos da API do TMDB incluem diversas informações, com destaque para:
+- **Filmes:** Campos como `id`, `title`, `release_date`, `genre_ids`, `vote_average`, e `vote_count`.
+- **Séries:** Campos como `id`, `name`, `first_air_date`, `genre_ids`, `popularity`, e `vote_count`.
 
-As APIs foram escolhidas estrategicamente para atender aos objetivos da análise e fornecer dados ricos e detalhados. Cada API trouxe informações específicas e complementares:
-- **TMDB Movie API:** Fornece detalhes sobre filmes, incluindo duração, gênero, avaliação e popularidade. Essencial para análises de filmes de longa duração.
-- **TMDB TV API:** Oferece dados similares para séries, permitindo comparações entre séries e filmes.
-- **TMDB Genre API:** Complementa os dados principais, permitindo filtrar títulos pelos gêneros Romance e Drama.
-- **TMDB Person API:** Traz informações sobre diretores e elenco, enriquecendo as análises com dados sobre as pessoas envolvidas nas produções.
+Esses campos servem de base para as análises no Amazon Athena.
 
 ---
 
-## Componentes e Ferramentas
+## Etapa 1: Ingestão de Dados Brutos para o S3
 
-### AWS Glue
-O AWS Glue foi a principal ferramenta para transformar e processar os dados, onde:
-- **Schemas Complexos:** Defini os schemas manualmente devido à complexidade dos JSONs aninhados, garantindo a consistência dos dados.
-- **Explosão de Arrays:** Usei `explode` para desmembrar arrays e facilitar a análise de dados como gênero e elenco.
-- **Jobs Automatizados:** Criei jobs no Glue para cada tipo de dado, otimizando o processo de transformação.
+Na primeira etapa, os dados brutos foram coletados e organizados no Amazon S3 para que a transformação e o processamento pudessem ser realizados em seguida.
 
-### Criação do Database e Crawlers
-Para organizar os dados:
-1. **Database no Glue:** Criei um database para armazenar as tabelas geradas automaticamente pelos crawlers.
-2. **Crawlers para Catalogação:** Utilizei crawlers para mapear os arquivos Parquet na camada Trusted para consultas no Athena.
+1. **Aquisição e Armazenamento dos Arquivos Brutos**
+   - Arquivos JSON e CSV contendo informações detalhadas de filmes e séries foram carregados para o bucket S3 na camada **Raw**. Esta estrutura facilita o controle de versões e auditorias de ingestão.
 
-### Consultas com Amazon Athena
-Utilizei o Athena para explorar os dados estruturados:
-1. **Consultas SQL:** Acesso direto às tabelas no Glue Catalog, possibilitando explorar métricas como médias de avaliação, número de votos e popularidade.
-2. **Análises em Tempo Real:** Consultas rápidas e eficientes diretamente no Athena.
+2. **Organização e Estruturação dos Dados**
+   - Os dados foram separados por data de ingestão, e a camada Raw foi estruturada para permitir que as futuras cargas se mantenham organizadas e com fácil rastreabilidade.
+
+3. **Configuração da Arquitetura de Diretórios**
+   - Utilizamos uma estrutura de diretórios baseada em pastas específicas para cada tipo de dado (filmes e séries), organizando os dados de forma clara e intuitiva no S3.
+
+4. **Controle e Automação do Processo de Ingestão**
+   - Scripts foram configurados para automatizar a ingestão, garantindo consistência e uma estrutura organizada ao longo do tempo, essencial para gerenciar diferentes atualizações dos dados.
 
 ---
 
-## Dificuldades Enfrentadas
+## Etapa 2: Processamento e Organização dos Dados no AWS Glue para Consultas
 
-O processo trouxe desafios técnicos, especialmente:
-1. **Familiarização com o AWS Glue:** Entender a estrutura dos DynamicFrames e a integração com Spark demandou uma curva de aprendizado.
-2. **Manipulação do JSON Aninhado:** O principal desafio foi acessar e transformar os dados JSON. Cada camada do JSON precisou de uma definição manual de schema, com campos e tipos específicos, o que demandou tentativas e ajustes contínuos até que o processo funcionasse de forma fluida.
+Na segunda etapa, os dados foram transformados e armazenados na camada Trusted em formato Parquet, otimizando a eficiência das consultas no Amazon Athena.
+
+1. **Transformação e Limpeza de Dados**
+   - **Schema Manual e Explosão de Arrays:** Dados JSON aninhados exigiram a definição manual de schema para evitar erros no AWS Glue. Arrays foram manipulados com `explode` para simplificar a estrutura e facilitar o acesso aos dados.
+   - **Seleção e Organização das Colunas:** Campos desnecessários foram filtrados, mantendo apenas as colunas relevantes para análise, como `title`, `release_date`, `vote_average`, `genre`, entre outros.
+
+2. **Conversão para o Formato Parquet com Compressão**
+   - O formato Parquet, com compressão `snappy`, foi escolhido para melhorar a velocidade e a eficiência das consultas no Athena, tornando o Data Lake escalável e preparado para grandes volumes de dados.
+
+3. **Criação de Camada Trusted no S3**
+   - Os dados transformados foram organizados na camada Trusted, separando filmes e séries em pastas específicas para facilitar a navegação e permitir consultas segmentadas no Athena.
+
+4. **Catalogação e Criação de Tabelas no Glue Catalog**
+   - **Database e Crawlers:** Um database no Glue foi configurado para armazenar as tabelas geradas a partir dos arquivos Parquet, automatizando o processo de catalogação com crawlers para atualização contínua das tabelas no Glue Catalog.
+   - **Schema Consistente para Consultas:** Cada tabela foi configurada para refletir a estrutura de dados final, garantindo consultas consistentes e otimizadas no Athena.
+
+5. **Consultas SQL e Análises no Amazon Athena**
+   - As tabelas no Athena foram configuradas para permitir uma série de consultas, explorando as métricas de popularidade, duração e avaliação de títulos. Exemplos de análises:
+     - **Duração e Qualidade dos Títulos:** Avaliação de correlações entre a duração dos filmes e séries e suas avaliações.
+     - **Popularidade por Gênero:** Identificação de filmes e séries mais populares nos gêneros Romance e Drama.
 
 ---
 
-## Questões de Análise
+## Tecnologias Utilizadas
 
-A análise que proponho tem como foco examinar a relação entre a **duração** dos filmes e séries e suas **avaliações** e **popularidade**. Com isso, espero responder as seguintes perguntas:
+### Ferramentas e Serviços AWS
+- **Amazon S3**: Armazenamento e organização dos dados brutos e processados.
+- **AWS Glue**: Transformação e processamento dos dados, com definição de schemas e manipulação de JSONs complexos.
+- **Amazon Athena**: Consultas SQL em dados estruturados para análise de métricas.
+- **TMDB API**: Fonte de dados de filmes e séries, com acesso a informações detalhadas sobre duração, popularidade e avaliações.
 
-1. **Filmes/séries de maior duração tendem a receber notas mais altas?**  
-   - Busco identificar se existe uma correlação entre a duração dos filmes/séries e suas notas médias. Essa análise pode revelar tendências de avaliação para títulos mais longos.
+---
 
-2. **Existe uma duração ideal para filmes de Romance e Drama, considerando a nota média e o número de votos?**  
-   - Para os gêneros Romance e Drama, pretendo verificar se há uma "duração ideal" que favoreça uma avaliação positiva e mais votos, revelando um padrão de preferência.
+## Principais Desafios e Soluções
 
-3. **Qual é o tempo médio de duração dos filmes e séries mais bem avaliados?**  
-   - Analisarei a duração média dos títulos mais bem avaliados, procurando entender se existe uma tendência de duração associada a uma avaliação elevada.
+1. **Manipulação de JSON Aninhado e Schemas Complexos**
+   - Cada camada do JSON exigiu ajustes no schema, o que tornou a transformação detalhada e demandou experimentação para garantir consistência e integridade dos dados.
 
-4. **Os títulos com maiores tempos de duração também são os mais populares, conforme o número de votos?**  
-   - Quero entender se a duração tem impacto direto na popularidade, medindo o número de votos em relação a diferentes tempos de duração.
+2. **Gerenciamento de Performance e Otimização das Consultas**
+   - A escolha do formato Parquet com compressão `snappy` foi essencial para otimizar o desempenho, proporcionando consultas rápidas e eficientes, mesmo em grandes volumes de dados.
+
+3. **Automação e Modularização dos Scripts**
+   - Separação dos scripts em quatro partes independentes, para organizar os processos de ingestão e transformação, simplificando a execução e manutenção do pipeline de dados.
+
