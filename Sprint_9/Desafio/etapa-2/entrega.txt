@@ -1,0 +1,72 @@
+=========================================================
+                  RELATÓRIO - ETAPA 2
+=========================================================
+
+DESCRIÇÃO:
+Este script em Glue foi desenvolvido para processar dados de filmes e séries 
+provenientes de arquivos CSV e JSON armazenados na camada Trusted de um Data 
+Lake. O objetivo principal é realizar a consolidação, transformação e organização 
+dos dados em uma estrutura analítica refinada, armazenada na camada Refined no 
+Amazon S3.
+
+ENTRADA DE DADOS
+- Fonte: Camada Trusted no S3
+- Arquivos de Filmes:  
+  - movies_csv: `s3://desafio-final-fer/Trusted/movies_csv/`
+  - movies_json: `s3://desafio-final-fer/Trusted/movies_json/`
+- Arquivos de Séries:  
+  - series_csv: `s3a://desafio-final-fer/Trusted/series_csv/`
+  - series_json: `s3a://desafio-final-fer/Trusted/series_json/`
+
+PROCESSO DE TRANSFORMAÇÃO
+O script realiza as seguintes etapas de transformação para filmes e séries:
+
+Filmes
+    1. Carregamento dos Dados:  
+        Arquivos Parquet de filmes são lidos das fontes especificadas no S3.
+    2. Junção de Dados:  
+        Os dados de filmes provenientes dos arquivos CSV e JSON são combinados 
+        utilizando um inner join com base no título principal e no ano de lançamento.
+    3. Seleção e Renomeação de Colunas:  
+        Colunas relevantes são selecionadas e renomeadas para a criação da camada Refined.
+    4. Criação de Dimensões:
+        - Gênero: Identifica os gêneros distintos.
+        - Tempo: Armazena informações sobre o ano de lançamento e a data de lançamento.
+        - Duração: Classifica os filmes em "Curto", "Médio" e "Longo" com base na duração.
+        - Nota: Calcula a média entre as notas IMDb e TMDb, armazenando também o número de votos.
+    5. Tabela Fato:  
+        Consolida métricas importantes, incluindo média das notas e total de votos.
+
+Séries
+    1. Carregamento dos Dados:  
+        Arquivos Parquet de séries são lidos das fontes especificadas no S3.    
+    2. Junção de Dados:  
+        Os dados de séries provenientes dos arquivos CSV e JSON são combinados 
+        utilizando um inner join com base no título principal e no ano de lançamento.
+    3. Seleção e Renomeação de Colunas:  
+        Colunas relevantes são selecionadas e renomeadas para a criação da camada Refined.
+    4. Criação de Dimensões:
+        - Gênero: Identifica os gêneros distintos.
+        - Tempo: Armazena informações sobre o ano de lançamento, ano de término e 
+        a data do primeiro episódio.
+        - Duração: Classifica as séries em "Curta", "Média" e "Longa" com base na duração.
+        - Nota: Calcula a média entre as notas IMDb e TMDb, armazenando também o número de votos.
+    5. Tabela Fato:  
+        Consolida métricas importantes, incluindo média das notas e total de votos.
+
+SAÍDA DE DADOS
+Os dados refinados são gravados na camada Refined no S3 com a seguinte estrutura:
+
+ Filmes
+- Dimensão Gênero: `s3://desafio-final-fer/Refined/movies/dim_genero/`
+- Dimensão Tempo: `s3://desafio-final-fer/Refined/movies/dim_tempo/`
+- Dimensão Duração: `s3://desafio-final-fer/Refined/movies/dim_duracao/`
+- Dimensão Nota: `s3://desafio-final-fer/Refined/movies/dim_nota/`
+- Tabela Fato: `s3://desafio-final-fer/Refined/movies/fato_movies/`
+
+ Séries
+- Dimensão Gênero: `s3a://desafio-final-fer/Refined/series/dim_genero/`
+- Dimensão Tempo: `s3a://desafio-final-fer/Refined/series/dim_tempo/`
+- Dimensão Duração: `s3a://desafio-final-fer/Refined/series/dim_duracao/`
+- Dimensão Nota: `s3a://desafio-final-fer/Refined/series/dim_nota/`
+- Tabela Fato: `s3a://desafio-final-fer/Refined/series/fato_series/`

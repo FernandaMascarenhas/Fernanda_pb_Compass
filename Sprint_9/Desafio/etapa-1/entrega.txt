@@ -1,0 +1,115 @@
+=========================================================
+                  RELATÓRIO - ETAPA 1
+=========================================================
+
+DESCRIÇÃO:
+O processo envolve a transformação de dados brutos na camada Trusted para dados 
+refinados na camada Refined, utilizando o AWS Glue (com PySpark). Os dados são 
+extraídos de duas fontes, `CSV` e `JSON`, representando filmes e séries. As tabelas 
+são combinadas (inner join) com base no título principal e ano de lançamento para 
+filmes, e no título principal e ano de primeiro episódio para séries.
+
+Após o processamento, as tabelas são normalizadas em dimensões (Dimensão Gênero, 
+Tempo, Duração e Nota) e tabelas fato para análises.
+
+=========================================================
+                  CARACTERÍSTICAS DOS DATASETS
+=========================================================
+
+1. Filmes
+   - Localização:
+     - Trusted: `s3a://desafio-final-fer/Trusted/movies_csv/` e 
+        `s3a://desafio-final-fer/Trusted/movies_json/`
+     - Refined: `s3a://desafio-final-fer/Refined/filmes/`
+   - Chave de combinação: `titulopincipal` (CSV) e `title` (JSON), além do ano de lançamento.
+
+2. Séries
+   - Localização:
+     - Trusted: `s3a://desafio-final-fer/Trusted/series_csv/` e 
+        `s3a://desafio-final-fer/Trusted/series_json/`
+     - Refined: `s3a://desafio-final-fer/Refined/series/`
+   - Chave de combinação: `titulopincipal` (CSV) e `name` (JSON), além do ano de primeiro episódio.
+
+=========================================================
+                  OPERAÇÕES REALIZADAS
+=========================================================
+
+1. Extração
+- Dados carregados das fontes Trusted.
+
+2. Combinação
+- INNER JOIN: 
+  - Filmes: Combinação realizada com base no título principal e no ano de 
+     lançamento, usando o operador `substr()` para extrair o ano no JSON.
+  - Séries: Combinação com base no título principal e no ano de primeiro episódio.
+- Dimensão resultante:
+  - Filmes: [M linhas x N colunas]
+  - Séries: [P linhas x Q colunas]
+
+3. Transformação
+- Renomeação e seleção de colunas.
+- Criação das dimensões:
+  - Gênero: Extração única de gêneros.
+  - Tempo: Extração de anos de lançamento/termino e data de lançamento.
+  - Duração: Criação de faixas de duração baseadas em minutos.
+  - Nota: Cálculo da média de notas (IMDB e TMDB) e total de votos.
+- Criação da tabela fato consolidada:
+  - Métricas: Popularidade, média de notas, total de votos.
+
+4. Carregamento
+- Dados refinados salvos no bucket Refined.
+
+=========================================================
+                  DIMENSÕES CRIADAS
+=========================================================
+
+1. Dimensão Gênero
+  Drama
+  Romance
+  
+
+2. Dimensão Tempo
+- Exemplo:
+
+  | Ano Lançamento | Data Lançamento   |
+  |----------------|-------------------|
+  | 2022           | 2022-05-04        |
+  
+
+3. Dimensão Duração
+- Filmes:
+  Curto (menos de 90 minutos)
+  Médio (90 a 120 minutos)
+  Longo (acima de 120 minutos)
+  
+- Séries:
+  Curta (menos de 30 minutos)
+  Média (30 a 60 minutos)
+  Longa (acima de 60 minutos)
+
+4. Dimensão Nota
+- Exemplo:
+
+  | IMDb Nota | TMDB Nota | Média Nota |
+  |-----------|-----------|------------|
+  | 8.5       | 7.8       | 8.15       |
+  
+=========================================================
+                  TABELAS FATO
+=========================================================
+
+Tabela Fato - Filmes
+- Exemplo:
+  
+  | IMDb_ID  | TMDB_ID | Título Principal | Gênero | Tempo | Ano  | Popularidade | Média Nota | Total Votos |
+  |----------|---------|------------------|--------|-------|------|--------------|------------|-------------|
+  | tt123456 | tm6789  | Milea            | Drama  | 120   | 2022 | 85.6         | 8.15       | 10000       |
+  
+
+Tabela Fato - Séries
+- Exemplo:
+
+  | IMDb_ID  | TMDB_ID | Título Principal | Gênero | Tempo | Ano Inicial | Ano Final | Popularidade | Média Nota | Total Votos |
+  |----------|---------|------------------|--------|-------|-------------|-----------|--------------|------------|-------------|
+  | tt567890 | tm1234  | Heartstopper     | Ação   | 45    | 2020        | 2023      | 78.2         | 7.6        | 5000        |
+  
