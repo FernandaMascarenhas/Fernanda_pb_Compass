@@ -1,7 +1,3 @@
-Claro! Vou estruturar o README e incluir tópicos detalhados das etapas 1 e 2, conforme os relatórios que você enviou, destacando as abordagens e decisões técnicas para cada fase do projeto.
-
----
-
 # Desafio de Data Lake - Filmes e Séries
 
 ## Visão Geral
